@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aragon Accounting Corp.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal-deep: #2E2E2E;
+      --charcoal: #5C5C5C;
+      --blue-light: #7ECAE8;
+      --blue-mid: #4AAED4;
+      --blue-dark: #1a3d4d;
+      --off-white: #E6E8EC;
+      --white: #EDEEF2;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      /* Gold palette */
+      --gold:       #C9A84C;
+      --gold-light: #E8C96E;
+      --gold-pale:  #F4E4B4;
+      --gold-muted: rgba(201,168,76,0.28);
+    }
+
+    body { font-family: var(--sans); background: var(--white); color: var(--charcoal-deep); }
+
+    /* TOP CONTACT BAR */
+    .top-contact-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+      padding: 9px 48px;
+      background: var(--off-white);
+      border-top: 3px solid var(--blue-mid);
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 13px;
+    }
+    .top-contact-group,
+    .top-social-links,
+    .footer-contact-group,
+    .footer-social-links {
+      display: flex; align-items: center; gap: 18px;
+      flex-wrap: wrap;
+    }
+    .top-contact-link,
+    .top-social-links a,
+    .footer-contact-link,
+    .footer-social-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--charcoal); text-decoration: none;
+      transition: color .2s;
+    }
+    .top-contact-link:hover,
+    .top-social-links a:hover,
+    .footer-contact-link:hover,
+    .footer-social-links a:hover { color: var(--blue-mid); }
+    .top-contact-link svg,
+    .footer-contact-link svg {
+      width: 17px; height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .social-icon {
+      width: 30px; height: 30px;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+    }
+    .social-icon svg {
+      width: 15px; height: 15px;
+      fill: currentColor;
+    }
+    .top-contact-divider {
+      color: #b8b8b8;
+      font-size: 16px;
+    }
+
+    /* ============ PREMIUM FLOATING NAV ============ */
+    .site-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 200;
+      /* floats inside a 16px gutter on each side */
+      margin: 0 16px;
+      /* glass base — transitions to opaque on scroll via JS class */
+      background: rgba(237, 238, 242, 0.68);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(201, 168, 76, 0.28);
+      border-radius: 16px;
+      padding: 0 36px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      /* subtle gold top-line */
+      box-shadow:
+        inset 0 1px 0 rgba(201,168,76,0.22),
+        0 8px 32px rgba(46,46,46,0.10);
+      transition:
+        background   .35s cubic-bezier(.4,0,.2,1),
+        border-color .35s cubic-bezier(.4,0,.2,1),
+        box-shadow   .35s cubic-bezier(.4,0,.2,1),
+        top          .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Scrolled state — slightly more opaque, stronger shadow */
+    .site-nav.nav--scrolled {
+      background: rgba(237, 238, 242, 0.92);
+      border-color: rgba(201, 168, 76, 0.40);
+      box-shadow:
+        inset 0 1px 0 rgba(201,168,76,0.28),
+        0 12px 40px rgba(46,46,46,0.14),
+        0 0 0 1px rgba(201,168,76,0.06);
+    }
+
+    /* ── Logo ── */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .nav-logo img { display: block; }
+    .nav-logo span {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--charcoal-deep);
+    }
+
+    /* ── Desktop links ── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;       /* gap between link pills */
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: color .22s, background .22s;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+      background: rgba(201, 168, 76, 0.10);
+    }
+
+    /* Animated underline on hover */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 14px; right: 14px;
+      bottom: 4px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .25s cubic-bezier(.4,0,.2,1), opacity .25s;
+      opacity: 0;
+    }
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      opacity: 0.7;
+    }
+
+    /* Active / current page indicator */
+    .nav-links a.nav--active {
+      color: var(--gold);
+    }
+    .nav-links a.nav--active::after {
+      transform: scaleX(1);
+      opacity: 0.55;
+    }
+
+    /* ── CTA button ── */
+    .nav-cta {
+      position: relative;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--blue-dark);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: box-shadow .25s, transform .22s;
+      box-shadow: 0 2px 12px rgba(201,168,76,0.30);
+    }
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 60%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(201,168,76,0.46);
+    }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* ── Divider between links and CTA ── */
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(201,168,76,0.20);
+      flex-shrink: 0;
+    }
+
+    /* ── Hamburger button (hidden on desktop) ── */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.20);
+      border-radius: 9px;
+      cursor: pointer;
+      padding: 0 10px;
+      flex-shrink: 0;
+      transition: background .22s, border-color .22s;
+    }
+    .nav-burger:hover {
+      background: rgba(201,168,76,0.15);
+      border-color: rgba(201,168,76,0.38);
+    }
+    .nav-burger span {
+      display: block;
+      height: 1.5px;
+      background: var(--charcoal-deep);
+      border-radius: 2px;
+      transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .22s, width .22s;
+      transform-origin: center;
+    }
+    .nav-burger span:nth-child(3) { width: 65%; }
+    /* Open state */
+    .nav-burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); width: 100%; }
+
+    /* ── Mobile drawer ── */
+    .nav-mobile {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 199;
+      padding-top: 88px;   /* clears the nav bar */
+      background: rgba(232, 234, 238, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(201,168,76,0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-bottom: 28px;
+      /* hidden by default */
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform .36s cubic-bezier(.4,0,.2,1),
+        opacity   .28s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-mobile.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-mobile a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 14px 4px;
+      border-bottom: 1px solid rgba(201,168,76,0.14);
+      transition: color .20s, padding-left .20s;
+    }
+    .nav-mobile a:last-of-type { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--gold); padding-left: 8px; }
+    .nav-mobile a::after { content: '→'; font-size: 14px; opacity: 0.45; }
+
+    .nav-mobile-cta {
+      margin-top: 16px;
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--blue-dark) !important;
+      font-weight: 500 !important;
+      font-size: 14px !important;
+      padding: 14px 24px !important;
+      border-radius: 10px !important;
+      border-bottom: none !important;
+    }
+    .nav-mobile-cta:hover { padding-left: 4px !important; }
+    .nav-mobile-cta::after { display: none !important; }
+
+    /* ── Phone number in nav ── */
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(40,32,24,0.68);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: color .22s;
+    }
+    .nav-contact svg {
+      width: 13px; height: 13px;
+      fill: currentColor; opacity: 0.70; flex-shrink: 0;
+    }
+    .nav-contact:hover { color: #C9A55A; }
+
+    /* ── Social icons in nav ── */
+    .nav-socials {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .nav-social-btn {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 6px;
+      color: rgba(40,32,24,0.50);
+      text-decoration: none;
+      transition: color .22s, background .22s;
+      flex-shrink: 0;
+    }
+    .nav-social-btn:hover {
+      color: #C9A55A;
+      background: rgba(201,165,90,0.10);
+    }
+    .nav-social-btn svg {
+      width: 14px; height: 14px;
+      fill: currentColor;
+    }
+
+    /* Thin vertical separator (lighter than nav-divider) */
+    .nav-sep {
+      width: 1px; height: 16px;
+      background: rgba(40,32,24,0.12);
+      flex-shrink: 0;
+    }
+
+    /* Mobile drawer social row */
+    .nav-mobile-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 4px;
+      border-bottom: 1px solid rgba(201,168,76,0.14);
+    }
+    .nav-mobile-socials a {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px;
+      color: rgba(220,228,236,0.75);
+      border: 1px solid rgba(201,168,76,0.14);
+      transition: color .22s, border-color .22s, background .22s;
+      text-decoration: none;
+    }
+    .nav-mobile-socials a:hover {
+      color: #C9A55A;
+      border-color: rgba(201,165,90,0.35);
+      background: rgba(201,165,90,0.08);
+    }
+    .nav-mobile-socials svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── Responsive breakpoints ── */
+    @media (max-width: 1080px) {
+      /* Hide phone text, keep icon */
+      .nav-contact-text { display: none; }
+    }
+    @media (max-width: 860px) {
+      .nav-links,
+      .nav-divider,
+      .nav-contact,
+      .nav-socials,
+      .nav-sep      { display: none; }
+      .nav-burger   { display: flex; }
+      .site-nav     { padding: 0 20px; margin: 0 10px; }
+    }
+    @media (max-width: 480px) {
+      .site-nav { top: 8px; margin: 0 8px; }
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(340px, 1.08fr);
+      min-height: 600px;
+      align-items: center;
+      padding: 84px 48px;
+      gap: 56px;
+      background: #0B1C27;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(148deg, rgba(11,28,39,0.62) 0%, rgba(11,28,39,0.45) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    /* Background halos — blue top-right, warm gold bottom-left */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -60px;
+      width: 580px; height: 580px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+        rgba(72,169,214,0.18) 0%, transparent 66%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+        rgba(201,165,90,0.12) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Eyebrow */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #C9A55A;                   /* gold */
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* Headline */
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 46px;
+      line-height: 1.12;
+      color: #E8F4FA;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(130deg, #5BBDE0 0%, #2E9BC8 42%, #1A6080 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Subtext */
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.78;
+      color: rgba(220,232,242,0.82);
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+    /* Primary CTA — deep navy-blue */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(148deg, #1C607F 0%, #12384A 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      box-shadow:
+        0 1px 2px  rgba(18,56,74,0.10),
+        0 4px 18px rgba(18,56,74,0.26);
+      transition:
+        transform  .24s var(--ease),
+        box-shadow .26s var(--ease);
+    }
+    /* Glass highlight */
+    .btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(148deg, rgba(255,255,255,0.14) 0%, transparent 55%);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    /* Shimmer sweep on hover */
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.11), transparent);
+      background-size: 200% 100%;
+      opacity: 0;
+      transition: opacity .22s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 2px 4px  rgba(18,56,74,0.10),
+        0 12px 36px rgba(18,56,74,0.32);
+    }
+    .btn-primary:hover::after { opacity: 1; animation: shimmer 1.4s linear infinite; }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* Ghost / secondary CTA */
+    .btn-ghost {
+      color: #48A9D6;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(72,169,214,0.38);
+      transition: color .22s, gap .22s var(--ease), border-color .22s;
+      cursor: pointer;
+    }
+    .btn-ghost svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none; stroke-width: 1.8;
+      transition: transform .22s var(--ease);
+    }
+    .btn-ghost:hover { color: #12384A; gap: 10px; border-color: #12384A; }
+    .btn-ghost:hover svg { transform: translateX(3px); }
+
+    /* Media column */
+    .hero-media {
+      position: relative;
+      min-height: 460px;
+    }
+
+    /* Blue radial glow behind the photo */
+    .hero-glow {
+      position: absolute;
+      inset: -28px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse 85% 75% at 50% 50%,
+        rgba(72,169,214,0.20) 0%, transparent 68%);
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Photo frame */
+    .hero-photo {
+      position: relative;
+      height: 460px;
+      overflow: visible;        /* allows stat cards + caption to sit outside */
+      border-radius: 16px;
+      border: 1px solid rgba(72,169,214,0.18);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.55),
+        0 8px 24px  rgba(18,56,74,0.09),
+        0 32px 72px rgba(18,56,74,0.15);
+      z-index: 1;
+    }
+    /* Cinematic gradient overlay — clipped to match frame */
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background: linear-gradient(
+        180deg,
+        transparent            0%,
+        rgba(18,56,74,0.08)   40%,
+        rgba(18,56,74,0.60)  100%
+      );
+      pointer-events: none;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 15px;      /* clips image corners without overflow:hidden */
+      transition: transform 0.70s var(--ease);
+    }
+    .hero-photo:hover img { transform: scale(1.028); }
+
+    /* Caption below photo */
+    .hero-caption {
+      margin-top: 20px;
+      padding: 20px 4px 0;
+      border-top: 1px solid rgba(201,165,90,0.22);  /* gold top rule */
+    }
+    .hero-caption-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: #1C2B35;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .hero-caption-role {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C9A55A;                             /* gold */
+      margin-bottom: 12px;
+    }
+    .hero-caption-text {
+      font-size: 13.5px;
+      color: #596B76;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .hero-caption-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #C9A55A;                             /* gold */
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid rgba(201,165,90,0.35);  /* gold underline */
+      transition: color .22s, gap .22s var(--ease), border-color .22s;
+    }
+    .hero-caption-link svg {
+      width: 13px; height: 13px;
+      stroke: currentColor; fill: none; stroke-width: 1.8;
+      transition: transform .22s var(--ease);
+    }
+    .hero-caption-link:hover { color: #8B6B2A; gap: 10px; border-color: #8B6B2A; }
+    .hero-caption-link:hover svg { transform: translateX(3px); }
+
+    /* Credential badge overlaid on hero portrait */
+    .hero-credential {
+      position: absolute;
+      top: 16px; left: 16px;
+      z-index: 2;
+      background: rgba(10, 24, 36, 0.76);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(72,169,214,0.28);
+      border-radius: 12px;
+      padding: 13px 17px;
+    }
+    .hero-cred-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(201,165,90,0.90);       /* gold */
+      margin-bottom: 4px;
+    }
+    .hero-cred-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      color: #E8F4FA;
+      line-height: 1.2;
+    }
+    .hero-cred-title {
+      font-size: 11px;
+      color: rgba(201,165,90,0.55);       /* muted gold */
+      margin-top: 3px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Frosted glass stat cards */
+    .hero-proof {
+      position: absolute;
+      left: 16px; right: 16px; bottom: 16px;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    /* Generic stat-card (used outside hero) */
+    .stat-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 18px 22px;
+      border: 1px solid #e8e8e8;
+    }
+    .stat-card .num  { font-family: var(--serif); font-size: 32px; color: var(--charcoal-deep); }
+    .stat-card .desc { font-size: 13px; color: var(--charcoal); margin-top: 2px; }
+    /* Hero proof cards — frosted glass */
+    .hero-proof .stat-card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(72,169,214,0.20);
+      border-top: 1px solid rgba(72,169,214,0.34);
+      border-radius: 12px;
+      padding: 15px 17px;
+      box-shadow:
+        0 2px 8px  rgba(18,56,74,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.80);
+      transition: transform .32s var(--ease), box-shadow .32s var(--ease);
+    }
+    .hero-proof .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 26px rgba(18,56,74,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.80);
+    }
+    .hero-proof .num {
+      font-family: var(--serif);
+      font-size: 27px;
+      color: #12384A;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .hero-proof .desc { font-size: 11.5px; color: #5A6E7A; line-height: 1.45; }
+
+    /* TRUST BAR */
+
+    /* SECTIONS */
+    section { padding: 72px 48px; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: 34px; color: var(--charcoal-deep);
+      margin-bottom: 16px; line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 15px; color: var(--charcoal); line-height: 1.7; max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    /* ============ PREMIUM SERVICES SECTION ============ */
+    .services-section {
+      background: #FAF8F5;
+      padding: 96px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Warm gold ambient glow — top-left */
+    .services-section::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -60px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse,
+        rgba(201,165,90,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* Softer glow — bottom-right */
+    .services-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -80px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse,
+        rgba(201,165,90,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .services-section .section-label {
+      color: #C9A55A;
+    }
+    .services-section .section-title {
+      display: block;
+    }
+    .services-section .section-title::after {
+      display: none;
+    }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 0;
+      position: relative; z-index: 1;
+    }
+
+    /* Gold rule between header and card grid */
+    .services-rule {
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(201,165,90,0.55) 0%,
+        rgba(201,165,90,0.22) 55%,
+        transparent 100%);
+      margin: 36px 0 48px;
+      position: relative; z-index: 1;
+    }
+    .services-header-text { max-width: 580px; }
+    .services-header-text .section-title { margin-bottom: 14px; }
+    .services-header-text .section-sub  { margin-bottom: 0; }
+    .svc-all-link {
+      flex-shrink: 0;
+      align-self: flex-end;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--charcoal);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(201,165,90,0.35);
+      transition: color .22s, gap .22s var(--ease), border-color .22s;
+      white-space: nowrap;
+    }
+    .svc-all-link:hover { color: #C9A55A; gap: 13px; border-color: #C9A55A; }
+    .svc-all-link svg {
+      width: 14px; height: 14px; stroke: currentColor; fill: none;
+      stroke-width: 1.8; transition: transform .22s var(--ease);
+    }
+    .svc-all-link:hover svg { transform: translateX(3px); }
+
+    /* Grid */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Card */
+    .svc-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid rgba(201,165,90,0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 1px 2px  rgba(46,38,28,0.04),
+        0 6px 24px rgba(46,38,28,0.07);
+      transition:
+        transform    0.42s var(--ease),
+        box-shadow   0.42s var(--ease),
+        border-color 0.28s;
+    }
+    .svc-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(201,165,90,0.42);
+      box-shadow:
+        0 2px 4px   rgba(46,38,28,0.04),
+        0 24px 56px rgba(46,38,28,0.11),
+        0 0 0 1px   rgba(201,165,90,0.08);
+    }
+
+    /* Gold top-accent line that draws in on hover */
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 24px; right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #C9A55A 35%, #C9A55A 65%, transparent);
+      border-radius: 0 0 2px 2px;
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: opacity .32s var(--ease), transform .40s var(--ease);
+      z-index: 2;
+    }
+    .svc-card:hover::before { opacity: 1; transform: scaleX(1); }
+
+    /* Illustration area */
+    .svc-illus {
+      height: 172px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .svc-illus svg { display: block; width: 100%; height: 100%; }
+
+    /* Subtle image zoom on hover */
+    .svc-illus-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.55s var(--ease);
+    }
+    .svc-card:hover .svc-illus-inner { transform: scale(1.025); }
+
+    /* Body */
+    .svc-body {
+      padding: 28px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .svc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #C9A55A;
+      margin-bottom: 13px;
+    }
+    .svc-tag-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .svc-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--charcoal-deep);
+      margin-bottom: 10px;
+    }
+    .svc-desc {
+      font-size: 14px;
+      line-height: 1.78;
+      color: var(--charcoal);
+      margin-bottom: 22px;
+    }
+
+    /* Feature list */
+    .svc-features {
+      list-style: none;
+      margin: 0 0 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .svc-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #6A6259;
+      line-height: 1.5;
+    }
+    .svc-check {
+      width: 17px; height: 17px;
+      border-radius: 50%;
+      background: #FDF4E3;
+      border: 1px solid rgba(201,165,90,0.28);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0px;
+    }
+    .svc-check svg {
+      width: 8px; height: 8px;
+      stroke: #C9A55A; fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* Card link */
+    .svc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--charcoal-deep);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(46,46,46,0.16);
+      align-self: flex-start;
+      transition: color .22s, gap .22s var(--ease), border-color .22s;
+      margin-top: auto;
+    }
+    .svc-link svg {
+      width: 13px; height: 13px; stroke: currentColor; fill: none;
+      stroke-width: 1.8; transition: transform .22s var(--ease);
+    }
+    .svc-link:hover { color: #C9A55A; gap: 12px; border-color: #C9A55A; }
+    .svc-link:hover svg { transform: translateX(3px); }
+
+    /* Divider inside card before link */
+    .svc-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,165,90,0.16), rgba(201,165,90,0.05));
+      margin: 0 0 22px;
+    }
+
+    @media (max-width: 960px) {
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .services-section { padding: 64px 24px; }
+    }
+
+    /* ============ EDITORIAL TIMELINE — WHY US ============ */
+    .why-section {
+      background: linear-gradient(rgba(255,255,255,0.65), rgba(255,255,255,0.65)), url("media/why-choose-us-background-v2.png") center center / cover no-repeat;
+      padding: 96px 48px 108px;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-section > svg[aria-hidden="true"] {
+      display: none;
+    }
+    /* Ambient blue glow blobs */
+    .why-section::before {
+      content: '';
+      display: none;
+      position: absolute;
+      top: -80px; right: -60px;
+      width: 540px; height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse,
+        rgba(72,169,214,0.11) 0%, transparent 64%);
+      pointer-events: none;
+    }
+    .why-section::after {
+      content: '';
+      display: none;
+      position: absolute;
+      bottom: -100px; left: -80px;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse,
+        rgba(72,169,214,0.08) 0%, transparent 64%);
+      pointer-events: none;
+    }
+
+    /* Section header */
+    .why-section .section-label {
+      color: #C9A55A;
+      margin-bottom: 14px;
+    }
+    .why-section .section-title {
+      display: block; color: #1C2B35;
+      font-size: 36px; margin-bottom: 16px;
+    }
+    .why-section .section-title::after {
+      display: none;
+    }
+    .why-section .section-sub {
+      color: #596B76; max-width: 560px; margin-bottom: 0;
+    }
+
+    /* Gold divider between header and timeline — mirrors services section */
+    .why-rule {
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(201,165,90,0.55) 0%,
+        rgba(201,165,90,0.20) 55%,
+        transparent 100%);
+      margin: 36px 0 60px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Timeline milestones ── */
+    .why-milestones {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Each milestone */
+    .why-ms {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      cursor: default;
+    }
+
+    /*
+     * Horizontal connector line.
+     * Positioned at top: 98px = fixed num height (72px) + margin-bottom (20px) + dot half-height (6px).
+     * Each milestone draws the line across its full width.
+     * First/last item trim to center so line only spans between dots.
+     */
+    .why-ms::before {
+      content: '';
+      position: absolute;
+      top: 98px;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(72,169,214,0.20),
+        rgba(72,169,214,0.40) 50%,
+        rgba(72,169,214,0.20));
+      z-index: 0;
+      transition: background .36s;
+    }
+    .why-ms:first-child::before { left: 50%; }
+    .why-ms:last-child::before  { right: 50%; }
+    .why-ms:hover::before {
+      background: linear-gradient(90deg,
+        rgba(72,169,214,0.25),
+        rgba(72,169,214,0.55) 50%,
+        rgba(72,169,214,0.25));
+    }
+
+    /* Large serif number — fixed height so all dots stay on the same Y */
+    .why-ms-num {
+      font-family: var(--serif);
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: rgba(201,165,90,0.60);          /* warm gold tint */
+      height: 72px;              /* fixed — determines connector line Y */
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative; z-index: 1;
+      transition: transform .36s var(--ease), color .28s;
+      user-select: none;
+    }
+    .why-ms:hover .why-ms-num {
+      transform: translateY(-6px);
+      color: rgba(201,165,90,0.48);          /* brighter gold on hover */
+    }
+
+    /* Circle marker on the connector line */
+    .why-ms-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #48A9D6;
+      /* Border color matches section bg to create a "gap" effect */
+      border: 2.5px solid #F2F7FA;
+      box-shadow:
+        0 0 0 1.5px rgba(72,169,214,0.40),
+        0 0 0 5px   rgba(72,169,214,0.06);
+      position: relative; z-index: 2;
+      flex-shrink: 0;
+      margin-bottom: 32px;
+      transition:
+        transform   .32s var(--ease),
+        box-shadow  .32s var(--ease);
+    }
+    .why-ms:hover .why-ms-dot {
+      transform: scale(1.30);
+      box-shadow:
+        0 0 0 1.5px rgba(72,169,214,0.60),
+        0 0 0 6px   rgba(201,165,90,0.12),   /* gold outer halo */
+        0 0 22px    rgba(72,169,214,0.34);
+    }
+
+    /* Thin separator line below the dot — bridges dot to text */
+    .why-ms-stem {
+      width: 1px;
+      height: 24px;
+      background: linear-gradient(180deg,
+        rgba(72,169,214,0.30) 0%, rgba(72,169,214,0.05) 100%);
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Title */
+    .why-ms-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: #1C2B35;
+      margin-bottom: 12px;
+      line-height: 1.25;
+      position: relative; z-index: 1;
+      transition: color .28s;
+    }
+    .why-ms:hover .why-ms-title { color: #12384A; }
+
+    /* Body text */
+    .why-ms-body {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.78;
+      max-width: 220px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Tablet: 2-column grid (keep horizontal feel per row) ── */
+    @media (max-width: 900px) {
+      .why-milestones {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 56px;
+      }
+      /* Disable connector on grid layout */
+      .why-ms::before { display: none; }
+      /* Add a left-aligned thin top rule instead */
+      .why-ms {
+        align-items: flex-start;
+        text-align: left;
+        padding: 0;
+        border-top: 1px solid rgba(72,169,214,0.22);
+        padding-top: 28px;
+      }
+      .why-ms-num { height: auto; align-items: flex-end; font-size: 56px; margin-bottom: 14px; }
+      .why-ms-dot { display: none; }
+      .why-ms-stem { display: none; }
+      .why-ms-body { max-width: none; }
+      .why-section { padding: 72px 36px 80px; }
+    }
+
+    /* ── Mobile: vertical timeline ── */
+    @media (max-width: 580px) {
+      .why-milestones {
+        display: block;
+        border-left: 1px solid rgba(72,169,214,0.22);
+        padding-left: 32px;
+        margin-left: 16px;
+      }
+      .why-ms {
+        align-items: flex-start;
+        text-align: left;
+        padding: 0 0 44px 0;
+        border-top: none;
+        position: relative;
+      }
+      .why-ms:last-child { padding-bottom: 0; }
+      /* Small dot on the vertical line */
+      .why-ms::after {
+        content: '';
+        position: absolute;
+        left: -38px; top: 8px;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: #48A9D6;
+        border: 2px solid #F2F7FA;
+        box-shadow: 0 0 0 1.5px rgba(72,169,214,0.40);
+      }
+      .why-ms-num { font-size: 44px; height: auto; margin-bottom: 10px; }
+      .why-ms-dot  { display: none; }
+      .why-ms-stem { display: none; }
+      .why-ms-body { max-width: none; }
+      .why-section { padding: 56px 24px 64px; }
+    }
+
+    /* ============ MEET ERIC SECTION ============ */
+    .eric-section {
+      background: #F7FAFC;
+      padding: 80px 48px;
+    }
+    .eric-inner {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Photo */
+    .eric-photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .eric-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 28px;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%,
+        rgba(72,169,214,0.13) 0%, transparent 70%);
+      filter: blur(16px);
+      pointer-events: none;
+    }
+    .eric-photo {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(72,169,214,0.16);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.55),
+        0 8px 28px  rgba(18,56,74,0.10),
+        0 28px 56px rgba(18,56,74,0.11);
+      aspect-ratio: 4 / 5;
+    }
+    .eric-photo img {
+      display: block;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.65s var(--ease);
+    }
+    .eric-photo:hover img { transform: scale(1.025); }
+
+    /* Floating credential badge */
+    .eric-badge {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      background: linear-gradient(145deg, #1C607F 0%, #12384A 100%);
+      border-radius: 13px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(18,56,74,0.28);
+      border: 1px solid rgba(72,169,214,0.26);
+      z-index: 2;
+      min-width: 140px;
+    }
+    .eric-badge-title {
+      font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(72,169,214,0.85); margin-bottom: 4px;
+    }
+    .eric-badge-name {
+      font-family: var(--serif); font-size: 16px;
+      color: #E8F4FA; line-height: 1.2;
+    }
+    .eric-badge-cred {
+      font-size: 11px; color: rgba(160,210,235,0.68);
+      margin-top: 3px; letter-spacing: 0.02em;
+    }
+
+    /* Text */
+    .eric-text-simple .eric-name {
+      font-family: var(--serif);
+      font-size: 32px;
+      color: #1C2B35;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .eric-text-simple .eric-desc {
+      font-size: 15.5px;
+      line-height: 1.80;
+      color: #596B76;
+      margin-bottom: 28px;
+      max-width: 460px;
+    }
+    .eric-text-simple .eric-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #48A9D6;
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(72,169,214,0.35);
+      transition: color .22s, gap .22s var(--ease), border-color .22s;
+    }
+    .eric-text-simple .eric-link svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; fill: none; stroke-width: 1.8;
+      transition: transform .22s var(--ease);
+    }
+    .eric-text-simple .eric-link:hover { color: #12384A; gap: 12px; border-color: #12384A; }
+    .eric-text-simple .eric-link:hover svg { transform: translateX(3px); }
+
+    @media (max-width: 860px) {
+      .eric-inner { grid-template-columns: 1fr; gap: 40px; }
+      .eric-photo-wrap { max-width: 340px; margin: 0 auto; }
+      .eric-section { padding: 64px 32px; }
+    }
+    @media (max-width: 540px) {
+      .eric-section { padding: 52px 24px; }
+      .eric-badge { right: 8px; bottom: -12px; }
+    }
+
+    /* ============ EDITORIAL TESTIMONIALS ============ */
+    .testimonial-section {
+      background: linear-gradient(152deg, #0B1C27 0%, #0F2232 48%, #0A1B25 100%);
+      padding: 96px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Layered ambient blue halos */
+    .testimonial-section::before {
+      content: '';
+      position: absolute;
+      top: -140px; left: -100px;
+      width: 640px; height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+        rgba(72,169,214,0.11) 0%, transparent 62%);
+      pointer-events: none;
+    }
+    .testimonial-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -80px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+        rgba(72,169,214,0.08) 0%, transparent 62%);
+      pointer-events: none;
+    }
+    /* Section header */
+    .testimonial-section .section-label {
+      color: #48A9D6;
+      margin-bottom: 14px;
+    }
+    .testimonial-section .section-title {
+      display: block;         /* override inline-block from animation CSS */
+      color: #E4F0F8;
+      font-size: 36px;
+      max-width: 520px;
+      margin-bottom: 60px;
+    }
+    /* suppress the blue underline rule inside this dark section */
+    .testimonial-section .section-title::after { display: none; }
+
+    /* ── Layout shells ── */
+    .tsm-layout { display: flex; flex-direction: column; gap: 16px; }
+
+    .tsm-row1 {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .tsm-stack { display: flex; flex-direction: column; gap: 16px; }
+    .tsm-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    /* ── Base glass card ── */
+    .tsm-card {
+      position: relative;
+      display: flex;              /* fills stretched height cleanly */
+      flex-direction: column;
+      background: rgba(255,255,255,0.042);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.075);
+      border-top: 1px solid rgba(72,169,214,0.18);
+      border-radius: 20px;
+      padding: 32px 30px;
+      overflow: hidden;
+      transition:
+        transform    .40s var(--ease),
+        border-color .28s,
+        box-shadow   .40s var(--ease);
+    }
+    /* Inner radial blue bloom */
+    .tsm-card::before {
+      content: '';
+      position: absolute;
+      inset: 0; border-radius: inherit;
+      background: radial-gradient(ellipse 85% 60% at 50% 0%,
+        rgba(72,169,214,0.055) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .tsm-card:hover {
+      transform: translateY(-4px);
+      border-top-color: rgba(72,169,214,0.30);
+      border-color: rgba(72,169,214,0.18);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.28), 0 0 0 1px rgba(72,169,214,0.08);
+    }
+
+    /* Decorative quotation glyph */
+    .tsm-mark {
+      position: absolute;
+      top: 18px; right: 24px;
+      font-family: var(--serif);
+      font-size: 96px;
+      line-height: 1;
+      color: rgba(72,169,214,0.10);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.04em;
+      z-index: 0;
+    }
+
+    /* Quote text */
+    .tsm-quote {
+      font-size: 14.5px;
+      line-height: 1.82;
+      color: rgba(204,226,240,0.82);
+      margin-bottom: 0;
+      font-style: normal;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hairline rule — auto top margin pins author to bottom of card */
+    .tsm-rule {
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(72,169,214,0.18) 0%, rgba(72,169,214,0.04) 100%);
+      margin: 22px 0;
+      margin-top: auto;
+    }
+
+    /* Author row */
+    .tsm-author {
+      display: flex; align-items: center; gap: 12px;
+      position: relative; z-index: 1;
+    }
+    .tsm-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2280AA 0%, #0F3A52 100%);
+      border: 1px solid rgba(72,169,214,0.30);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 600;
+      color: rgba(200,232,248,0.92);
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .tsm-name {
+      font-size: 13.5px; font-weight: 500;
+      color: #D8EEF8; letter-spacing: 0.01em;
+    }
+    .tsm-role {
+      font-size: 11.5px;
+      color: rgba(140,185,212,0.60);
+      margin-top: 2px; letter-spacing: 0.02em;
+    }
+
+    /* ── Featured card (larger, more breathing room) ── */
+    .tsm-featured {
+      padding: 44px 40px 38px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.052);
+    }
+    .tsm-featured .tsm-quote {
+      font-size: 17px;
+      line-height: 1.84;
+      color: rgba(218,238,250,0.88);
+    }
+    .tsm-featured .tsm-mark {
+      font-size: 130px;
+      color: rgba(72,169,214,0.09);
+      top: 24px; right: 28px;
+    }
+    .tsm-featured .tsm-avatar {
+      width: 44px; height: 44px; font-size: 13px;
+    }
+
+    /* ── Pull-quote panel (Graham B) ── */
+    .tsm-pullquote {
+      background: rgba(72,169,214,0.04);
+      border: 1px solid rgba(72,169,214,0.13);
+      border-radius: 22px;
+      padding: 60px 88px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .28s, box-shadow .38s var(--ease);
+    }
+    .tsm-pullquote::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 65% at 50% 50%,
+        rgba(72,169,214,0.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .tsm-pullquote:hover {
+      border-color: rgba(72,169,214,0.22);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.20);
+    }
+    .tsm-pull-open {
+      display: block;
+      font-family: var(--serif);
+      font-size: 72px;
+      line-height: 0.55;
+      color: rgba(72,169,214,0.22);
+      margin-bottom: 28px;
+      user-select: none;
+      position: relative; z-index: 1;
+    }
+    .tsm-pullquote .tsm-quote {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.65;
+      font-style: italic;
+      color: rgba(225,242,252,0.90);
+      max-width: 720px;
+      margin: 0 auto 30px;
+      position: relative; z-index: 1;
+    }
+    .tsm-pullquote .tsm-author {
+      justify-content: center; position: relative; z-index: 1;
+    }
+    .tsm-pullquote .tsm-avatar { width: 40px; height: 40px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 960px) {
+      .tsm-row1 { grid-template-columns: 1fr; }
+      .tsm-row3 { grid-template-columns: 1fr 1fr; }
+      .tsm-pullquote { padding: 44px 40px; }
+      .tsm-pullquote .tsm-quote { font-size: 18px; }
+    }
+    @media (max-width: 580px) {
+      .tsm-row3 { grid-template-columns: 1fr; }
+      .testimonial-section { padding: 64px 24px; }
+      .tsm-pullquote { padding: 36px 24px; }
+      .testimonial-section .section-title { font-size: 28px; margin-bottom: 36px; }
+    }
+
+    /* CTA BAND */
+    .cta-section {
+      background: #ffffff; padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .cta-section h2 { font-family: var(--serif); font-size: 20px; color: var(--blue-dark); max-width: 700px; line-height: 1.3; white-space: nowrap; }
+    .btn-dark {
+      background: var(--charcoal-deep); color: var(--white);
+      font-size: 14px; font-weight: 500; padding: 14px 28px;
+      border-radius: 6px; cursor: pointer; white-space: nowrap;
+      text-decoration: none; display: inline-block;
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: #444; }
+
+    /* CONTACT STRIP */
+    .contact-strip {
+      background: #f4f5f7;
+      border-top: 3px solid var(--blue-mid);
+      padding: 48px 48px;
+    }
+    .contact-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-strip-icon {
+      width: 52px; height: 52px;
+      color: var(--blue-mid);
+    }
+    .contact-strip-icon svg {
+      width: 100%; height: 100%;
+      fill: currentColor;
+    }
+    .contact-strip-title {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--charcoal-deep);
+      margin: 0;
+    }
+    .contact-strip-text {
+      font-size: 14px;
+      color: var(--charcoal);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .contact-strip-text a {
+      color: var(--blue-mid);
+      text-decoration: none;
+    }
+    .contact-strip-text a:hover { text-decoration: underline; }
+    @media (max-width: 720px) {
+      .contact-strip-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .contact-strip { padding: 40px 24px; }
+    }
+    @media (max-width: 480px) {
+      .contact-strip-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal-deep); color: #888;
+      padding: 40px 48px; display: flex; flex-direction: column; gap: 24px;
+      font-size: 13px;
+    }
+    .footer-main { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-logo { color: var(--white); font-weight: 500; font-size: 15px; }
+    .footer-nav { display: flex; gap: 24px; }
+    .footer-nav a { color: #888; text-decoration: none; font-size: 13px; }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-contact {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-contact-link,
+    .footer-social-links a { color: #bbb; }
+    .footer-contact-divider { color: #666; }
+
+    /* RESPONSIVE */
+    /* ============ GLASSMORPHISM CARD SYSTEM ============ */
+
+    /* Section wrapper — provides the dark canvas glass requires */
+    .glass-section {
+      padding: 80px 48px;
+      background: linear-gradient(155deg, #0b1a26 0%, #132435 45%, #0e1e2c 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Ambient background glow blobs */
+    .glass-section::before,
+    .glass-section::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(80px);
+      opacity: 0.18;
+    }
+    .glass-section::before {
+      width: 480px; height: 480px;
+      background: var(--gold);
+      top: -120px; left: -80px;
+    }
+    .glass-section::after {
+      width: 360px; height: 360px;
+      background: var(--blue-mid);
+      bottom: -80px; right: -60px;
+    }
+
+    /* ── Base card ── */
+    .glass-card {
+      background: rgba(14, 24, 36, 0.58);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-muted);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      color: #dde2ea;
+      transition:
+        transform   .32s cubic-bezier(.4,0,.2,1),
+        box-shadow  .32s cubic-bezier(.4,0,.2,1),
+        border-color .32s;
+    }
+
+    /* Top shimmer line (expands on hover) */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 18%; right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      opacity: 0.5;
+      transition: left .32s, right .32s, opacity .32s;
+    }
+
+    /* Radial inner gold glow */
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 80% 55% at 50% 0%,
+        rgba(201,168,76,0.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,168,76,0.62);
+      box-shadow:
+        0 0 0 1px rgba(201,168,76,0.10),
+        0 16px 48px rgba(0,0,0,0.50),
+        0 0 90px rgba(201,168,76,0.12);
+    }
+    .glass-card:hover::before {
+      left: 0; right: 0;
+      opacity: 1;
+    }
+
+    /* ── Blue-accent variant ── */
+    .glass-card--blue {
+      border-color: rgba(74,174,212,0.30);
+    }
+    .glass-card--blue::before {
+      background: linear-gradient(90deg, transparent, var(--blue-light), transparent);
+    }
+    .glass-card--blue::after {
+      background: radial-gradient(ellipse 80% 55% at 50% 0%,
+        rgba(74,174,212,0.08) 0%, transparent 68%);
+    }
+    .glass-card--blue:hover {
+      border-color: rgba(74,174,212,0.65);
+      box-shadow:
+        0 0 0 1px rgba(74,174,212,0.10),
+        0 16px 48px rgba(0,0,0,0.50),
+        0 0 90px rgba(74,174,212,0.13);
+    }
+
+    /* ── Wide (full-row) variant ── */
+    .glass-card--wide {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .glass-card--wide .glass-wide-text { flex: 1; }
+    .glass-card--wide .glass-wide-aside {
+      flex-shrink: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    /* ── Stat card variant ── */
+    .glass-card--stat {
+      text-align: center;
+      padding: 36px 24px 28px;
+    }
+
+    /* ── Card inner elements ── */
+
+    .glass-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.10);
+      border: 1px solid rgba(201,168,76,0.22);
+      border-radius: 20px;
+      padding: 3px 11px;
+      margin-bottom: 16px;
+    }
+    .glass-tag--blue {
+      color: var(--blue-light);
+      background: rgba(74,174,212,0.10);
+      border-color: rgba(74,174,212,0.22);
+    }
+
+    .glass-icon {
+      width: 48px; height: 48px;
+      border-radius: 11px;
+      background: rgba(201,168,76,0.10);
+      border: 1px solid rgba(201,168,76,0.22);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+      transition: background .28s, border-color .28s;
+    }
+    .glass-card:hover .glass-icon {
+      background: rgba(201,168,76,0.18);
+      border-color: rgba(201,168,76,0.40);
+    }
+    .glass-icon svg { width: 22px; height: 22px; stroke: var(--gold-light); fill: none; stroke-width: 1.5; }
+    .glass-icon--blue { background: rgba(74,174,212,0.10); border-color: rgba(74,174,212,0.22); }
+    .glass-icon--blue svg { stroke: var(--blue-light); }
+    .glass-card--blue:hover .glass-icon--blue {
+      background: rgba(74,174,212,0.18);
+      border-color: rgba(74,174,212,0.40);
+    }
+
+    .glass-num {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+      display: block;
+    }
+    .glass-num--blue { color: var(--blue-light); }
+
+    .glass-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .glass-label--blue { color: var(--blue-light); }
+
+    .glass-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.25;
+      color: #f0f3f6;
+      margin-bottom: 10px;
+    }
+
+    .glass-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(221,226,234,0.72);
+    }
+
+    .glass-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.22), transparent);
+      margin: 22px 0;
+    }
+    .glass-divider--blue {
+      background: linear-gradient(90deg, transparent, rgba(74,174,212,0.22), transparent);
+    }
+
+    .glass-footer {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      text-decoration: none;
+      transition: color .2s, gap .2s;
+    }
+    .glass-footer:hover { color: var(--gold-light); gap: 12px; }
+    .glass-footer--blue { color: var(--blue-light); }
+    .glass-footer--blue:hover { color: #a8dff2; }
+
+    /* Sub-stat pill inside a stat card */
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(201,168,76,0.85);
+      background: rgba(201,168,76,0.09);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 20px;
+      padding: 4px 10px;
+      margin-top: 10px;
+    }
+    .glass-pill--blue {
+      color: rgba(74,174,212,0.90);
+      background: rgba(74,174,212,0.09);
+      border-color: rgba(74,174,212,0.18);
+    }
+    .glass-pill-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+    .glass-pill--blue .glass-pill-dot { background: var(--blue-light); }
+
+    /* ── Grid layouts ── */
+    .glass-grid          { display: grid; gap: 20px; }
+    .glass-grid--2       { grid-template-columns: repeat(2, 1fr); }
+    .glass-grid--3       { grid-template-columns: repeat(3, 1fr); }
+    .glass-grid--4       { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 960px) {
+      .glass-grid--4 { grid-template-columns: repeat(2, 1fr); }
+      .glass-grid--3 { grid-template-columns: repeat(2, 1fr); }
+      .glass-card--wide { flex-direction: column; gap: 28px; }
+      .glass-card--wide .glass-wide-aside { flex-wrap: wrap; }
+    }
+    @media (max-width: 580px) {
+      .glass-grid--2,
+      .glass-grid--3,
+      .glass-grid--4 { grid-template-columns: 1fr; }
+      .glass-section  { padding: 52px 24px; }
+    }
+
+    /* ============ PREMIUM ANIMATIONS ============ */
+
+    /* Easing — ease-out-expo: snappy start, silk deceleration */
+    :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* ── Keyframes ── */
+    @keyframes luxeUp {
+      from { opacity: 0; transform: translateY(24px); filter: blur(2px); }
+      to   { opacity: 1; transform: translateY(0);    filter: blur(0);   }
+    }
+    @keyframes luxeScale {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+    @keyframes luxeFade {
+      from { opacity: 0; filter: blur(3px); }
+      to   { opacity: 1; filter: blur(0);   }
+    }
+    @keyframes luxeLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to   { opacity: 1; transform: translateX(0);     }
+    }
+    @keyframes shimmer {
+      from { background-position: -200% center; }
+      to   { background-position:  200% center; }
+    }
+    @keyframes lineDraw {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* ── Hero entrance — staggered sequence ── */
+    .hero-eyebrow { animation: luxeUp    0.70s var(--ease) 0.10s both; }
+    .hero h1      { animation: luxeUp    0.90s var(--ease) 0.24s both; }
+    .hero-sub     { animation: luxeUp    0.80s var(--ease) 0.42s both; }
+    .hero-actions { animation: luxeUp    0.70s var(--ease) 0.58s both; }
+    .hero-media   { animation: luxeFade  1.10s var(--ease) 0.18s both; }
+    .hero-proof .stat-card:nth-child(1) { animation: luxeScale 0.65s var(--ease) 0.72s both; }
+    .hero-proof .stat-card:nth-child(2) { animation: luxeScale 0.65s var(--ease) 0.86s both; }
+    .hero-proof .stat-card:nth-child(3) { animation: luxeScale 0.65s var(--ease) 1.00s both; }
+
+    /* ── Scroll-reveal: fade-up (headlines, labels, text) ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(1px);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity   0.90s var(--ease),
+        transform 0.90s var(--ease),
+        filter    0.60s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* ── Scroll-reveal: scale-up (cards — adds tactile depth) ── */
+    .reveal-scale {
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      will-change: opacity, transform;
+      transition:
+        opacity   0.90s var(--ease),
+        transform 0.90s var(--ease);
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ── Scroll-reveal: fade-only (images, large areas) ── */
+    .reveal-fade {
+      opacity: 0;
+      filter: blur(2px);
+      will-change: opacity, filter;
+      transition:
+        opacity 1.10s var(--ease),
+        filter  0.80s var(--ease);
+    }
+    .reveal-fade.visible {
+      opacity: 1;
+      filter: blur(0);
+    }
+
+    /* ── Stagger delays (shared across all reveal variants) ── */
+    .d1 { transition-delay: 0.06s; }
+    .d2 { transition-delay: 0.14s; }
+    .d3 { transition-delay: 0.22s; }
+    .d4 { transition-delay: 0.30s; }
+    .d5 { transition-delay: 0.38s; }
+    .d6 { transition-delay: 0.46s; }
+    .d7 { transition-delay: 0.54s; }
+
+    /* ── Decorative underline that draws in under section titles ── */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 48px; height: 2px;
+      background: var(--blue-mid);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s var(--ease);
+      transition-delay: 0.35s;
+    }
+    .reveal.visible .section-title::after,
+    .section-title.reveal.visible::after { transform: scaleX(1); }
+
+    /* ── Service card hover ── */
+    .service-card {
+      transition: box-shadow .32s var(--ease), border-color .32s, transform .32s var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-light);
+      box-shadow: 0 12px 36px rgba(126,202,232,0.20);
+    }
+
+    /* Why-item transitions handled in main CSS block above */
+
+
+/* ── Button micro-interactions (defined in hero block above) ── */
+
+    /* CTA band shimmer */
+    .btn-dark {
+      position: relative; overflow: hidden;
+      transition: background .28s, transform .22s var(--ease), box-shadow .28s;
+    }
+    .btn-dark::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.10) 50%, transparent 100%);
+      background-size: 200% 100%;
+      animation: shimmer 2.8s linear infinite;
+    }
+    .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,46,46,0.22); }
+    .btn-dark:active { transform: translateY(0); }
+
+    /* ── Respect reduced-motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-scale, .reveal-fade {
+        opacity: 1; transform: none; filter: none;
+        transition: none;
+      }
+      .hero-eyebrow, .hero h1, .hero-sub, .hero-actions,
+      .hero-media, .hero-proof .stat-card { animation: none; }
+      .btn-dark::after, .btn-primary::after { animation: none; }
+    }
+
+    /* why-grid responsive handled inside .why-section block */
+
+    @media (max-width: 768px) {
+      .top-contact-bar { align-items: flex-start; flex-direction: column; padding: 10px 24px; gap: 10px; }
+      .top-contact-group,
+      .top-social-links,
+      .footer-contact-group,
+      .footer-social-links { gap: 12px 16px; }
+      .top-contact-divider { display: none; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 24px; min-height: auto; }
+      .hero-media { min-height: auto; }
+      .hero-photo { height: 320px; }
+      .hero-proof {
+        position: static;
+        grid-template-columns: 1fr;
+        margin-top: 12px;
+        left: auto; right: auto; bottom: auto;
+      }
+      .hero-caption { margin-top: 14px; }
+      .hero-proof .stat-card {
+        background: var(--white);
+        border-color: rgba(72,169,214,0.18);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      section { padding: 48px 24px; }
+      .svc-grid { grid-template-columns: 1fr; }
+      /* why-grid responsive handled inside .why-section block */
+      .tsm-row1, .tsm-row3 { grid-template-columns: 1fr; }
+      .cta-section { flex-direction: column; text-align: center; padding: 24px 20px; }
+      footer { gap: 20px; text-align: center; padding: 32px 24px; }
+      .footer-main,
+      .footer-contact { align-items: center; flex-direction: column; }
+      .footer-contact-divider { display: none; }
+      .footer-nav { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="index.html" aria-label="Aragon Accounting Corp. – home">
+    <img src="Aragon Logo_vertical_shadow_color_rgb.png" alt="Aragon Accounting Corp." height="48" style="display:block;">
+  </a>
+
+  <div class="nav-links" role="menubar">
+    <a href="AACUpdatedwebsite.html" role="menuitem" class="nav--active">Home</a>
+    <a href="services.html" role="menuitem">Services</a>
+    <a href="about.html"    role="menuitem">About</a>
+    <a href="insights.html" role="menuitem">Insights</a>
+    <a href="https://clientlogin-intu2.karbonhq.com/2cBkx9PXDypm/Identity/Account/Login?token="
+       target="_blank" rel="noopener" role="menuitem">Client portal</a>
+  </div>
+
+  <!-- Phone -->
+  <div class="nav-sep" aria-hidden="true"></div>
+  <a class="nav-contact" href="tel:+19515822110" aria-label="Call 951-582-2110">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+    <span class="nav-contact-text">951-582-2110</span>
+  </a>
+
+  <!-- Social icons -->
+  <div class="nav-sep" aria-hidden="true"></div>
+  <div class="nav-socials" aria-label="Social media">
+    <a class="nav-social-btn" href="https://www.facebook.com/ustaxstrategy" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.04 3.69 9.22 8.5 9.98v-7.06H7.95v-2.92h2.55V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.91h2.77l-.44 2.92h-2.33v7.06c4.77-.78 8.36-4.94 8.36-9.98z"/></svg>
+    </a>
+    <a class="nav-social-btn" href="https://www.linkedin.com/company/aragon-accounting-corp/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.1 20.45H3.54V9H7.1v11.45zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm15.13 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"/></svg>
+    </a>
+    <a class="nav-social-btn" href="https://www.instagram.com/ericaragoncpa/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-1.16a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z"/></svg>
+    </a>
+  </div>
+
+  <div class="nav-divider" aria-hidden="true"></div>
+  <a class="nav-cta" href="mailto:contact@aragoncpas.com">Get in touch</a>
+
+  <button class="nav-burger" id="nav-burger"
+          aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-mobile" id="nav-mobile" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="AACUpdatedwebsite.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="insights.html">Insights</a>
+  <a href="https://clientlogin-intu2.karbonhq.com/2cBkx9PXDypm/Identity/Account/Login?token="
+     target="_blank" rel="noopener">Client portal</a>
+  <a href="tel:+19515822110">951-582-2110</a>
+  <a href="mailto:contact@aragoncpas.com">contact@aragoncpas.com</a>
+  <div class="nav-mobile-socials" aria-label="Social media">
+    <a href="https://www.facebook.com/ustaxstrategy" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.04 3.69 9.22 8.5 9.98v-7.06H7.95v-2.92h2.55V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.91h2.77l-.44 2.92h-2.33v7.06c4.77-.78 8.36-4.94 8.36-9.98z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/company/aragon-accounting-corp/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.1 20.45H3.54V9H7.1v11.45zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm15.13 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/ericaragoncpa/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-1.16a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z"/></svg>
+    </a>
+  </div>
+  <a class="nav-mobile-cta" href="mailto:contact@aragoncpas.com">Get in touch →</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" style="grid-template-columns: 1fr;">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="The_advisor_slides_a_financial_Kling_30__74587.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Aragon Accounting Corp</p>
+    <h1>Helping Business Owners<br><em>Keep More of What They Earn.</em></h1>
+    <p class="hero-sub">At Aragon Accounting Corp., we go beyond filing returns — we build proactive tax strategies that reduce what you owe and put more money back in your business, year after year.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="mailto:contact@aragoncpas.com?subject=Free%20consultation%20request">Schedule a free consultation</a>
+      <a class="btn-ghost" href="services.html">
+        See our services
+        <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div style="padding: 48px; background: var(--white); display: flex; align-items: center; gap: 48px; flex-wrap: wrap;">
+  <div class="hero-media" aria-label="Eric Aragon, CPA — Founder of Aragon Accounting Corp." style="min-height: auto; max-width: 480px; flex: 0 0 auto; margin: 0;">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <figure class="hero-photo reveal-fade">
+      <img src="02A6C436-FEAC-42AF-8B50-7AEE936F3BC0.png"
+           alt="Eric Aragon, CPA — Founder and tax strategist at Aragon Accounting Corp."
+           style="object-position: center top;">
+    </figure>
+  </div>
+  <div class="hero-caption" style="flex: 1 1 280px; padding: 0; margin: 0; border-top: none;">
+    <div class="hero-caption-name">Eric Aragon, CPA</div>
+    <div class="hero-caption-role">President &amp; Founder</div>
+    <p class="hero-caption-text">Eric is a licensed CPA with over 15 years of experience helping business owners reduce their tax burden through proactive strategy and expert planning. He goes beyond the return — building long-term financial clarity for every client he works with.</p>
+    <a class="hero-caption-link" href="about.html">
+      Learn more about Eric
+      <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-header">
+    <div class="services-header-text">
+      <p class="section-label reveal">What we do</p>
+      <h2 class="section-title reveal d1">Advisory that goes beyond filing.</h2>
+      <p class="section-sub reveal d2">We combine proactive tax strategy, financial leadership, and clean bookkeeping so every decision is backed by a clear financial picture.</p>
+    </div>
+    <a class="svc-all-link reveal d3" href="services.html">
+      View all services
+      <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+    </a>
+  </div>
+
+  <div class="services-rule" aria-hidden="true"></div>
+
+  <div class="svc-grid" style="position:relative;z-index:1;">
+
+    <!-- Card 1: Tax Reduction -->
+    <article class="svc-card reveal-scale d1">
+      <div class="svc-illus">
+        <div class="svc-illus-inner">
+          <svg viewBox="0 0 400 172" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="taxBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"   stop-color="#FDF6EB"/>
+                <stop offset="100%" stop-color="#FAF0DC"/>
+              </linearGradient>
+              <linearGradient id="goldBar" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#E0BC72"/>
+                <stop offset="100%" stop-color="#C9A55A"/>
+              </linearGradient>
+              <linearGradient id="bar1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#D5C8B0"/>
+                <stop offset="100%" stop-color="#C4B49A"/>
+              </linearGradient>
+              <linearGradient id="bar2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#CBBF9E"/>
+                <stop offset="100%" stop-color="#BBA883"/>
+              </linearGradient>
+              <linearGradient id="bar3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#C2B28A"/>
+                <stop offset="100%" stop-color="#B09A6A"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="172" fill="url(#taxBg)"/>
+            <!-- Dot grid -->
+            <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="#D4B884" opacity="0.20"/>
+            </pattern>
+            <rect width="400" height="172" fill="url(#dots1)"/>
+
+            <!-- Baseline + horizontal guides -->
+            <line x1="58" y1="145" x2="370" y2="145" stroke="#D6C8A8" stroke-width="0.9"/>
+            <line x1="58" y1="113" x2="370" y2="113" stroke="#E4D8BE" stroke-width="0.6" stroke-dasharray="4,5"/>
+            <line x1="58" y1="81"  x2="370" y2="81"  stroke="#E4D8BE" stroke-width="0.6" stroke-dasharray="4,5"/>
+            <line x1="58" y1="49"  x2="370" y2="49"  stroke="#E4D8BE" stroke-width="0.6" stroke-dasharray="4,5"/>
+
+            <!-- Y-axis label -->
+            <text x="52" y="148" fill="#C0A87A" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="end">$0</text>
+            <text x="52" y="52"  fill="#C0A87A" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="end">100k</text>
+            <text x="22" y="97"  fill="#B09060" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" transform="rotate(-90 22 97)" letter-spacing="0.06em">TAX OWED</text>
+
+            <!-- Bar 2021 — tallest (before strategy) -->
+            <rect x="72"  y="41" width="50" height="104" rx="5" fill="url(#bar1)"/>
+            <rect x="72"  y="41" width="50" height="9"   rx="5" fill="rgba(255,255,255,0.18)"/>
+
+            <!-- Bar 2022 -->
+            <rect x="148" y="61" width="50" height="84"  rx="5" fill="url(#bar2)"/>
+            <rect x="148" y="61" width="50" height="9"   rx="5" fill="rgba(255,255,255,0.15)"/>
+
+            <!-- Bar 2023 -->
+            <rect x="224" y="85" width="50" height="60"  rx="5" fill="url(#bar3)"/>
+            <rect x="224" y="85" width="50" height="9"   rx="5" fill="rgba(255,255,255,0.13)"/>
+
+            <!-- Bar 2024 — gold, shortest (strategy working) -->
+            <rect x="300" y="109" width="50" height="36" rx="5" fill="url(#goldBar)"/>
+            <rect x="300" y="109" width="50" height="9"  rx="5" fill="rgba(255,255,255,0.28)"/>
+
+            <!-- Dashed trend line connecting bar tops -->
+            <path d="M 97,41 L 173,61 L 249,85 L 325,109"
+                  fill="none" stroke="#C9A55A" stroke-width="1.5"
+                  stroke-dasharray="4,3" opacity="0.55"/>
+            <!-- Arrowhead at end of trend -->
+            <polygon points="321,107 329,107 325,114" fill="#C9A55A" opacity="0.55"/>
+
+            <!-- Year labels -->
+            <text x="97"  y="158" fill="#A8926A" font-size="8" font-family="DM Sans,sans-serif" text-anchor="middle">2021</text>
+            <text x="173" y="158" fill="#A8926A" font-size="8" font-family="DM Sans,sans-serif" text-anchor="middle">2022</text>
+            <text x="249" y="158" fill="#A8926A" font-size="8" font-family="DM Sans,sans-serif" text-anchor="middle">2023</text>
+            <text x="325" y="158" fill="#C9A55A" font-size="8" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">2024</text>
+
+            <!-- Right-side bracket showing total reduction -->
+            <line x1="356" y1="41"  x2="366" y2="41"  stroke="#C9A55A" stroke-width="1.1" opacity="0.65"/>
+            <line x1="361" y1="41"  x2="361" y2="109" stroke="#C9A55A" stroke-width="1.1" opacity="0.65" stroke-dasharray="2,3"/>
+            <line x1="356" y1="109" x2="366" y2="109" stroke="#C9A55A" stroke-width="1.1" opacity="0.65"/>
+
+            <!-- Savings badge -->
+            <rect x="10" y="50" width="58" height="36" rx="9" fill="#FFFFFF" stroke="rgba(201,165,90,0.28)" stroke-width="0.75"/>
+            <text x="39" y="64" fill="#C9A55A" font-size="13"  font-weight="700" font-family="DM Sans,sans-serif" text-anchor="middle">−65%</text>
+            <text x="39" y="77" fill="#A08050" font-size="7"   font-family="DM Sans,sans-serif" text-anchor="middle" letter-spacing="0.05em">LESS TAX</text>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">
+        <span class="svc-tag"><span class="svc-tag-dot"></span>Tax Strategy</span>
+        <h3 class="svc-title">Tax Planning Strategies</h3>
+        <p class="svc-desc">We analyze your full financial picture to find every legal opportunity — from entity structure to timing to deductions most owners never see.</p>
+        <ul class="svc-features">
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Entity structure optimization</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Income timing &amp; deferral planning</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Retirement &amp; deduction strategies</li>
+        </ul>
+        <div class="svc-divider"></div>
+        <a class="svc-link" href="services.html#tax-reduction">
+          Learn more
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 2: Outsourced CFO -->
+    <article class="svc-card reveal-scale d2">
+      <div class="svc-illus">
+        <div class="svc-illus-inner">
+          <svg viewBox="0 0 400 172" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cfoBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"   stop-color="#EFF6FB"/>
+                <stop offset="100%" stop-color="#E4F0F8"/>
+              </linearGradient>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#4AAED4" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#4AAED4" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="172" fill="url(#cfoBg)"/>
+            <pattern id="dots2" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="#7ECAE8" opacity="0.18"/>
+            </pattern>
+            <rect width="400" height="172" fill="url(#dots2)"/>
+            <!-- Grid lines -->
+            <line x1="52" y1="142" x2="370" y2="142" stroke="#C8DCEA" stroke-width="0.8"/>
+            <line x1="52" y1="110" x2="370" y2="110" stroke="#D8E8F2" stroke-width="0.6" stroke-dasharray="3,5"/>
+            <line x1="52" y1="78"  x2="370" y2="78"  stroke="#D8E8F2" stroke-width="0.6" stroke-dasharray="3,5"/>
+            <line x1="52" y1="46"  x2="370" y2="46"  stroke="#D8E8F2" stroke-width="0.6" stroke-dasharray="3,5"/>
+            <!-- Area fill under curve -->
+            <path d="M 60,130 C 110,128 155,115 200,98 C 245,81 290,62 355,36 L 355,142 L 60,142 Z" fill="url(#areaFill)"/>
+            <!-- Growth curve -->
+            <path d="M 60,130 C 110,128 155,115 200,98 C 245,81 290,62 355,36" fill="none" stroke="#4AAED4" stroke-width="2" stroke-linecap="round"/>
+            <!-- Milestone markers -->
+            <circle cx="120" cy="125" r="4"   fill="#FFFFFF" stroke="#4AAED4" stroke-width="1.5"/>
+            <circle cx="200" cy="98"  r="4"   fill="#FFFFFF" stroke="#4AAED4" stroke-width="1.5"/>
+            <circle cx="280" cy="68"  r="4"   fill="#FFFFFF" stroke="#4AAED4" stroke-width="1.5"/>
+            <circle cx="355" cy="36"  r="5.5" fill="#C9A55A"/>
+            <circle cx="355" cy="36"  r="3"   fill="#FFFFFF"/>
+            <!-- End label badge -->
+            <rect x="299" y="14" width="70" height="28" rx="8" fill="#FFFFFF" stroke="rgba(74,174,212,0.25)" stroke-width="1"/>
+            <text x="334" y="24" fill="#4AAED4" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" letter-spacing="0.05em">REVENUE</text>
+            <text x="334" y="36" fill="#1a3d4d" font-size="10" font-weight="600" font-family="DM Sans,sans-serif" text-anchor="middle">↑ 34%</text>
+            <!-- X-axis labels -->
+            <text x="60"  y="155" fill="#7AAABF" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle">Q1</text>
+            <text x="178" y="155" fill="#7AAABF" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle">Q2</text>
+            <text x="296" y="155" fill="#7AAABF" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle">Q3</text>
+            <text x="355" y="155" fill="#C9A55A" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">Q4</text>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">
+        <span class="svc-tag"><span class="svc-tag-dot"></span>Financial Leadership</span>
+        <h3 class="svc-title">Outsourced CFO Services</h3>
+        <p class="svc-desc">Get strategic financial leadership without the full-time cost. We track performance, forecast cash flow, and help you make smarter decisions as you grow.</p>
+        <ul class="svc-features">
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Cash flow forecasting &amp; modeling</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>KPI dashboards &amp; reporting</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Growth &amp; exit planning support</li>
+        </ul>
+        <div class="svc-divider"></div>
+        <a class="svc-link" href="services.html#cfo-services">
+          Learn more
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="13" x2="13" y2="13"/><polyline points="9,9 13,13 9,17"/><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 3: Accounting & Bookkeeping -->
+    <article class="svc-card reveal-scale d3">
+      <div class="svc-illus">
+        <div class="svc-illus-inner">
+          <svg viewBox="0 0 400 172" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bkBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%"   stop-color="#F5F5F0"/>
+                <stop offset="100%" stop-color="#EEEDE7"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="172" fill="url(#bkBg)"/>
+            <pattern id="dots3" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="#C8C0A8" opacity="0.20"/>
+            </pattern>
+            <rect width="400" height="172" fill="url(#dots3)"/>
+            <!-- Ledger rows -->
+            <!-- Row header -->
+            <rect x="40" y="22" width="320" height="20" rx="4" fill="#E8E2D4"/>
+            <text x="56"  y="35" fill="#8C7E68" font-size="8"   font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="0.06em">DESCRIPTION</text>
+            <text x="270" y="35" fill="#8C7E68" font-size="8"   font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="0.06em" text-anchor="middle">AMOUNT</text>
+            <text x="344" y="35" fill="#8C7E68" font-size="8"   font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="0.06em" text-anchor="middle">STATUS</text>
+            <!-- Row 1 -->
+            <rect x="40" y="48" width="320" height="22" rx="4" fill="rgba(255,255,255,0.70)"/>
+            <text x="56"  y="63" fill="#5A5248" font-size="9"   font-family="DM Sans,sans-serif">Q4 Revenue</text>
+            <text x="270" y="63" fill="#3A3128" font-size="9"   font-family="DM Sans,sans-serif" font-weight="500" text-anchor="middle">$48,200</text>
+            <rect x="325" y="54" width="28" height="10" rx="5" fill="#D9F0DC"/>
+            <text x="339" y="62" fill="#3A7040" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">✓</text>
+            <!-- Row 2 -->
+            <rect x="40" y="76" width="320" height="22" rx="4" fill="rgba(255,255,255,0.50)"/>
+            <text x="56"  y="91" fill="#5A5248" font-size="9"   font-family="DM Sans,sans-serif">Operating Expenses</text>
+            <text x="270" y="91" fill="#3A3128" font-size="9"   font-family="DM Sans,sans-serif" font-weight="500" text-anchor="middle">$14,880</text>
+            <rect x="325" y="82" width="28" height="10" rx="5" fill="#D9F0DC"/>
+            <text x="339" y="90" fill="#3A7040" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">✓</text>
+            <!-- Row 3 -->
+            <rect x="40" y="104" width="320" height="22" rx="4" fill="rgba(255,255,255,0.70)"/>
+            <text x="56"  y="119" fill="#5A5248" font-size="9"   font-family="DM Sans,sans-serif">Payroll &amp; Benefits</text>
+            <text x="270" y="119" fill="#3A3128" font-size="9"   font-family="DM Sans,sans-serif" font-weight="500" text-anchor="middle">$22,400</text>
+            <rect x="325" y="110" width="28" height="10" rx="5" fill="#D9F0DC"/>
+            <text x="339" y="118" fill="#3A7040" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="600">✓</text>
+            <!-- Net total row (gold accent) -->
+            <rect x="40" y="134" width="320" height="22" rx="4" fill="rgba(201,165,90,0.12)" stroke="rgba(201,165,90,0.22)" stroke-width="0.75"/>
+            <text x="56"  y="149" fill="#7A5C20" font-size="9"   font-family="DM Sans,sans-serif" font-weight="600">Net Profit</text>
+            <text x="270" y="149" fill="#C9A55A" font-size="10"  font-family="DM Sans,sans-serif" font-weight="700" text-anchor="middle">$10,920</text>
+            <rect x="325" y="140" width="28" height="10" rx="5" fill="#C9A55A"/>
+            <text x="339" y="148" fill="#FFFFFF" font-size="7.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700">✓</text>
+          </svg>
+        </div>
+      </div>
+      <div class="svc-body">
+        <span class="svc-tag"><span class="svc-tag-dot"></span>Clean Books</span>
+        <h3 class="svc-title">Accounting &amp; Bookkeeping</h3>
+        <p class="svc-desc">Clean books aren't just good practice — they're the foundation of every smart decision. We keep your records accurate, current, and investor-ready.</p>
+        <ul class="svc-features">
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Monthly close &amp; reconciliation</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Financial statements &amp; reporting</li>
+          <li><span class="svc-check"><svg viewBox="0 0 10 10"><polyline points="2,5 4,7.5 8,3"/></svg></span>Payroll &amp; accounts payable</li>
+        </ul>
+        <div class="svc-divider"></div>
+        <a class="svc-link" href="services.html#bookkeeping">
+          Learn more
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- STACK THE PLAN -->
+<section style="padding: 0; margin: 0; background: #0F2232; line-height: 0;">
+  <iframe
+    src="stacktheplan.html"
+    title="Stack the Plan — Interactive Tax Strategy Calculator"
+    style="width: 100%; height: 100vh; border: none; display: block;"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       PREMIUM ABSTRACT BACKGROUND — Financial advisory / strategy
+       Inline SVG: no file dependency, fully scalable, zero load cost
+       ═══════════════════════════════════════════════════════════════ -->
+  <svg xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 1440 810"
+       preserveAspectRatio="xMidYMid slice"
+       aria-hidden="true"
+       focusable="false"
+       style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.45;">
+    <defs>
+
+      <!-- Fine blueprint grid: 30 px pitch -->
+      <pattern id="wg-fine" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1C3A50" stroke-width="0.28" opacity="0.16"/>
+      </pattern>
+
+      <!-- Major blueprint grid: 150 px pitch -->
+      <pattern id="wg-major" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse">
+        <path d="M 150 0 L 0 0 0 150" fill="none" stroke="#1C3A50" stroke-width="0.65" opacity="0.09"/>
+      </pattern>
+
+      <!-- Trajectory stroke gradient: fades in from left, fades out to right -->
+      <linearGradient id="wg-traj" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%"   stop-color="#48A9D6" stop-opacity="0.04"/>
+        <stop offset="12%"  stop-color="#48A9D6" stop-opacity="0.20"/>
+        <stop offset="50%"  stop-color="#48A9D6" stop-opacity="0.22"/>
+        <stop offset="88%"  stop-color="#48A9D6" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#48A9D6" stop-opacity="0.06"/>
+      </linearGradient>
+
+      <!-- Soft area-fill under trajectory -->
+      <linearGradient id="wg-area" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#48A9D6" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#48A9D6" stop-opacity="0"/>
+      </linearGradient>
+
+      <!-- Gold glow accent gradient -->
+      <radialGradient id="wg-gold-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#C9A55A" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#C9A55A" stop-opacity="0"/>
+      </radialGradient>
+
+    </defs>
+
+    <!-- ── Blueprint grid layers ── -->
+    <rect width="1440" height="810" fill="url(#wg-fine)"/>
+    <rect width="1440" height="810" fill="url(#wg-major)"/>
+
+    <!-- ══════════════════════════════════════════════
+         MAIN FINANCIAL TRAJECTORY
+         Elegant ascending bezier from lower-left to upper-right
+         Represents: long-term growth, strategic advisory trajectory
+         ══════════════════════════════════════════════ -->
+
+    <!-- Soft area fill beneath curve -->
+    <path d="M 0,695
+             C 140,650 260,580 400,490
+             C 540,400 640,338 780,278
+             C 920,218 1040,188 1180,158
+             C 1320,128 1390,118 1440,114
+             L 1440,810 L 0,810 Z"
+          fill="url(#wg-area)"/>
+
+    <!-- Primary growth curve -->
+    <path d="M 0,695
+             C 140,650 260,580 400,490
+             C 540,400 640,338 780,278
+             C 920,218 1040,188 1180,158
+             C 1320,128 1390,118 1440,114"
+          fill="none"
+          stroke="url(#wg-traj)"
+          stroke-width="2.2"
+          stroke-linecap="round"/>
+
+    <!-- Secondary dashed curve — parallel offset above -->
+    <path d="M 0,628
+             C 140,583 260,513 400,423
+             C 540,333 640,271 780,211
+             C 920,151 1040,124 1180,96
+             C 1320,68 1390,60 1440,56"
+          fill="none"
+          stroke="#48A9D6"
+          stroke-width="0.7"
+          stroke-dasharray="5,10"
+          opacity="0.10"/>
+
+    <!-- Tertiary curve — lower, softer, trails off to center -->
+    <path d="M 0,758
+             C 180,720 320,665 480,594
+             C 640,523 740,474 900,430"
+          fill="none"
+          stroke="#48A9D6"
+          stroke-width="0.5"
+          stroke-dasharray="2,14"
+          opacity="0.07"/>
+
+    <!-- ══════════════════════════════════════════════
+         WAYPOINT NODES on primary trajectory
+         Blue = advisory milestones  |  Gold = strategic inflection points
+         ══════════════════════════════════════════════ -->
+
+    <!-- Node A: x=190, y≈633 — blue -->
+    <circle cx="190" cy="633" r="5"  fill="white"   stroke="#48A9D6" stroke-width="1.5" opacity="0.42"/>
+    <circle cx="190" cy="633" r="12" fill="none"    stroke="#48A9D6" stroke-width="0.65" opacity="0.14"/>
+
+    <!-- Node B: x=400, y≈490 — GOLD inflection point -->
+    <circle cx="22"  cy="490" r="36" fill="url(#wg-gold-glow)" opacity="0.55"/>
+    <circle cx="400" cy="490" r="5.5" fill="#C9A55A" opacity="0.52"/>
+    <circle cx="400" cy="490" r="14"  fill="none" stroke="#C9A55A" stroke-width="0.8" opacity="0.20"/>
+    <!-- Diamond accent -->
+    <polygon points="400,468 415,490 400,512 385,490"
+             fill="none" stroke="#C9A55A" stroke-width="0.85" opacity="0.22"/>
+
+    <!-- Node C: x=600, y≈385 — blue -->
+    <circle cx="600" cy="385" r="5"  fill="white"  stroke="#48A9D6" stroke-width="1.5" opacity="0.42"/>
+    <circle cx="600" cy="385" r="11" fill="none"   stroke="#48A9D6" stroke-width="0.65" opacity="0.13"/>
+
+    <!-- Node D: x=780, y≈278 — blue (center, very subtle) -->
+    <circle cx="780" cy="278" r="4"  fill="white"  stroke="#48A9D6" stroke-width="1.2" opacity="0.28"/>
+
+    <!-- Node E: x=980, y≈205 — GOLD inflection point -->
+    <circle cx="980" cy="205" r="5.5" fill="#C9A55A" opacity="0.50"/>
+    <circle cx="980" cy="205" r="14"  fill="none" stroke="#C9A55A" stroke-width="0.8" opacity="0.18"/>
+    <polygon points="980,183 995,205 980,227 965,205"
+             fill="none" stroke="#C9A55A" stroke-width="0.85" opacity="0.20"/>
+
+    <!-- Node F: x=1180, y≈158 — blue -->
+    <circle cx="1180" cy="158" r="5"  fill="white"  stroke="#48A9D6" stroke-width="1.5" opacity="0.40"/>
+    <circle cx="1180" cy="158" r="12" fill="none"   stroke="#48A9D6" stroke-width="0.65" opacity="0.13"/>
+
+    <!-- Node G: x=1370, y≈120 — GOLD, upper-right terminus -->
+    <circle cx="1370" cy="120" r="5"  fill="#C9A55A" opacity="0.48"/>
+    <circle cx="1370" cy="120" r="13" fill="none" stroke="#C9A55A" stroke-width="0.75" opacity="0.16"/>
+
+    <!-- ══════════════════════════════════════════════
+         BRANCHING STRATEGIC DECISION PATHS
+         From gold nodes — represent advisory forks / options
+         ══════════════════════════════════════════════ -->
+
+    <!-- Branch from Node B (400,490) -->
+    <g stroke="#1C3A50" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.11">
+      <line x1="400" y1="490" x2="400" y2="426"/>
+      <line x1="400" y1="426" x2="358" y2="394"/>
+      <line x1="400" y1="426" x2="442" y2="392"/>
+      <circle cx="358" cy="394" r="2.5" fill="#1C3A50" stroke="none" opacity="0.7"/>
+      <circle cx="442" cy="392" r="2.5" fill="#1C3A50" stroke="none" opacity="0.7"/>
+    </g>
+
+    <!-- Branch from Node E (980,205) -->
+    <g stroke="#1C3A50" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.10">
+      <line x1="980" y1="205" x2="980" y2="141"/>
+      <line x1="980" y1="141" x2="938" y2="110"/>
+      <line x1="980" y1="141" x2="1022" y2="108"/>
+      <circle cx="938"  cy="110" r="2.5" fill="#1C3A50" stroke="none" opacity="0.7"/>
+      <circle cx="1022" cy="108" r="2.5" fill="#1C3A50" stroke="none" opacity="0.7"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         LEFT ZONE — Architectural / drafting elements
+         Blueprint feel: compass arc, reference lines, node web
+         ══════════════════════════════════════════════ -->
+
+    <!-- Compass / protractor arc -->
+    <path d="M 18,790 A 176,176 0 0 1 194,614"
+          fill="none" stroke="#48A9D6" stroke-width="0.9"
+          stroke-dasharray="4,7" opacity="0.15"/>
+    <!-- Arc measurement ticks -->
+    <g stroke="#48A9D6" stroke-width="0.75" opacity="0.17">
+      <line x1="18"  y1="790" x2="32"  y2="790"/>
+      <line x1="20"  y1="720" x2="34"  y2="716"/>
+      <line x1="46"  y1="656" x2="58"  y2="648"/>
+      <line x1="96"  y1="608" x2="106" y2="598"/>
+      <line x1="152" y1="578" x2="160" y2="565"/>
+      <line x1="194" y1="614" x2="194" y2="600"/>
+    </g>
+
+    <!-- Vertical drafting reference line -->
+    <line x1="58" y1="55" x2="58" y2="755"
+          stroke="#1C3A50" stroke-width="0.35"
+          stroke-dasharray="2,11" opacity="0.08"/>
+
+    <!-- Horizontal drafting reference line -->
+    <line x1="0" y1="748" x2="460" y2="748"
+          stroke="#1C3A50" stroke-width="0.35"
+          stroke-dasharray="2,11" opacity="0.07"/>
+
+    <!-- Strategic node network — upper-left -->
+    <g opacity="0.12" stroke="#1C3A50" stroke-width="0.55">
+      <line x1="95"  y1="245" x2="158" y2="212"/>
+      <line x1="95"  y1="245" x2="112" y2="300"/>
+      <line x1="158" y1="212" x2="208" y2="240"/>
+      <line x1="112" y1="300" x2="172" y2="284"/>
+      <line x1="208" y1="240" x2="172" y2="284"/>
+      <circle cx="95"  cy="245" r="3" fill="#48A9D6" opacity="0.7"/>
+      <circle cx="158" cy="212" r="3" fill="#1C3A50" opacity="0.7"/>
+      <circle cx="112" cy="300" r="3" fill="#1C3A50" opacity="0.7"/>
+      <circle cx="208" cy="240" r="3" fill="#48A9D6" opacity="0.7"/>
+      <circle cx="172" cy="284" r="3" fill="#1C3A50" opacity="0.7"/>
+    </g>
+
+    <!-- Ascending data bars — far-left margin -->
+    <g fill="#48A9D6" opacity="0.11">
+      <rect x="14" y="724" width="5" height="28" rx="1"/>
+      <rect x="23" y="710" width="5" height="42" rx="1"/>
+      <rect x="32" y="695" width="5" height="57" rx="1"/>
+      <rect x="41" y="677" width="5" height="75" rx="1"/>
+      <rect x="50" y="658" width="5" height="94" rx="1"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         RIGHT ZONE — Precision / target / completion
+         Concentric circles = strategic focus / convergence
+         ══════════════════════════════════════════════ -->
+
+    <!-- Target (concentric circles) -->
+    <circle cx="1374" cy="470" r="80" fill="none" stroke="#48A9D6" stroke-width="0.55" opacity="0.09"/>
+    <circle cx="1374" cy="470" r="55" fill="none" stroke="#48A9D6" stroke-width="0.60" opacity="0.11"/>
+    <circle cx="1374" cy="470" r="32" fill="none" stroke="#48A9D6" stroke-width="0.70" opacity="0.14"/>
+    <circle cx="1374" cy="470" r="12" fill="none" stroke="#48A9D6" stroke-width="0.80" opacity="0.18"/>
+    <circle cx="1374" cy="470" r="3.5" fill="#48A9D6" opacity="0.24"/>
+    <!-- Crosshairs -->
+    <line x1="1330" y1="470" x2="1418" y2="470" stroke="#48A9D6" stroke-width="0.45" opacity="0.13"/>
+    <line x1="1374" y1="426" x2="1374" y2="514" stroke="#48A9D6" stroke-width="0.45" opacity="0.13"/>
+
+    <!-- Vertical drafting reference — right margin -->
+    <line x1="1382" y1="55" x2="1382" y2="755"
+          stroke="#1C3A50" stroke-width="0.35"
+          stroke-dasharray="2,11" opacity="0.07"/>
+
+    <!-- Data metric rows — far-right -->
+    <g fill="#1C3A50" opacity="0.09">
+      <rect x="1404" y="572" width="36" height="5" rx="1"/>
+      <rect x="1404" y="583" width="26" height="5" rx="1"/>
+      <rect x="1404" y="594" width="32" height="5" rx="1" fill="#C9A55A" opacity="0.18"/>
+      <rect x="1404" y="605" width="20" height="5" rx="1"/>
+      <rect x="1404" y="616" width="29" height="5" rx="1"/>
+    </g>
+
+    <!-- Node network — upper-right -->
+    <g opacity="0.10" stroke="#1C3A50" stroke-width="0.55">
+      <line x1="1245" y1="192" x2="1300" y2="160"/>
+      <line x1="1245" y1="192" x2="1265" y2="242"/>
+      <line x1="1300" y1="160" x2="1348" y2="188"/>
+      <line x1="1265" y1="242" x2="1316" y2="226"/>
+      <circle cx="1245" cy="192" r="3" fill="#48A9D6" opacity="0.8"/>
+      <circle cx="1300" cy="160" r="3" fill="#1C3A50" opacity="0.8"/>
+      <circle cx="1265" cy="242" r="3" fill="#1C3A50" opacity="0.8"/>
+      <circle cx="1348" cy="188" r="3" fill="#48A9D6" opacity="0.8"/>
+      <circle cx="1316" cy="226" r="3" fill="#1C3A50" opacity="0.8"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         TOP EDGE — Blueprint measurement system
+         ══════════════════════════════════════════════ -->
+    <line x1="0" y1="34" x2="1440" y2="34"
+          stroke="#1C3A50" stroke-width="0.35" opacity="0.08"/>
+    <!-- Major ticks -->
+    <g stroke="#1C3A50" stroke-width="0.45" opacity="0.11">
+      <line x1="144"  y1="18" x2="144"  y2="34"/>
+      <line x1="288"  y1="18" x2="288"  y2="34"/>
+      <line x1="432"  y1="18" x2="432"  y2="34"/>
+      <line x1="576"  y1="18" x2="576"  y2="34"/>
+      <line x1="720"  y1="18" x2="720"  y2="34"/>
+      <line x1="864"  y1="18" x2="864"  y2="34"/>
+      <line x1="1008" y1="18" x2="1008" y2="34"/>
+      <line x1="1152" y1="18" x2="1152" y2="34"/>
+      <line x1="1296" y1="18" x2="1296" y2="34"/>
+    </g>
+    <!-- Minor ticks -->
+    <g stroke="#1C3A50" stroke-width="0.28" opacity="0.07">
+      <line x1="72"   y1="27" x2="72"   y2="34"/>
+      <line x1="216"  y1="27" x2="216"  y2="34"/>
+      <line x1="360"  y1="27" x2="360"  y2="34"/>
+      <line x1="504"  y1="27" x2="504"  y2="34"/>
+      <line x1="648"  y1="27" x2="648"  y2="34"/>
+      <line x1="792"  y1="27" x2="792"  y2="34"/>
+      <line x1="936"  y1="27" x2="936"  y2="34"/>
+      <line x1="1080" y1="27" x2="1080" y2="34"/>
+      <line x1="1224" y1="27" x2="1224" y2="34"/>
+      <line x1="1368" y1="27" x2="1368" y2="34"/>
+    </g>
+
+    <!-- BOTTOM EDGE reference line -->
+    <line x1="0" y1="776" x2="1440" y2="776"
+          stroke="#1C3A50" stroke-width="0.30" opacity="0.06"/>
+
+    <!-- ══════════════════════════════════════════════
+         CORNER BRACKET MARKS — architectural precision
+         ══════════════════════════════════════════════ -->
+    <!-- Top-left -->
+    <path d="M 18,18 L 18,46 M 18,18 L 52,18"
+          fill="none" stroke="#48A9D6" stroke-width="1.1" stroke-linecap="round" opacity="0.24"/>
+    <!-- Top-right -->
+    <path d="M 1422,18 L 1422,46 M 1422,18 L 1388,18"
+          fill="none" stroke="#48A9D6" stroke-width="1.1" stroke-linecap="round" opacity="0.24"/>
+    <!-- Bottom-left -->
+    <path d="M 18,792 L 18,764 M 18,792 L 52,792"
+          fill="none" stroke="#48A9D6" stroke-width="1.1" stroke-linecap="round" opacity="0.18"/>
+    <!-- Bottom-right -->
+    <path d="M 1422,792 L 1422,764 M 1422,792 L 1388,792"
+          fill="none" stroke="#48A9D6" stroke-width="1.1" stroke-linecap="round" opacity="0.18"/>
+
+    <!-- ══════════════════════════════════════════════
+         GOLD ACCENT MARKS — small plus/cross shapes
+         Strategic emphasis at key visual positions
+         ══════════════════════════════════════════════ -->
+    <g stroke="#C9A55A" stroke-width="1.3" stroke-linecap="round" opacity="0.22">
+      <!-- Left field -->
+      <line x1="242" y1="454" x2="242" y2="466"/>
+      <line x1="236" y1="460" x2="248" y2="460"/>
+      <!-- Right-upper field -->
+      <line x1="1215" y1="140" x2="1215" y2="152"/>
+      <line x1="1209" y1="146" x2="1221" y2="146"/>
+      <!-- Center-lower (subtle) -->
+      <line x1="716"  y1="658" x2="716"  y2="670"/>
+      <line x1="710"  y1="664" x2="722"  y2="664"/>
+      <!-- Bottom-right field -->
+      <line x1="1064" y1="728" x2="1064" y2="740"/>
+      <line x1="1058" y1="734" x2="1070" y2="734"/>
+    </g>
+
+    <!-- ══════════════════════════════════════════════
+         SUBTLE DIAGONAL ARCHITECTURAL LINES
+         Blueprint drafting feel — very light
+         ══════════════════════════════════════════════ -->
+    <!-- Top-right diagonal -->
+    <line x1="1210" y1="38" x2="1440" y2="210"
+          stroke="#1C3A50" stroke-width="0.45"
+          stroke-dasharray="3,9" opacity="0.07"/>
+    <!-- Bottom-left diagonal -->
+    <line x1="0"    y1="595" x2="180" y2="792"
+          stroke="#1C3A50" stroke-width="0.45"
+          stroke-dasharray="3,9" opacity="0.07"/>
+
+  </svg>
+
+  <p class="section-label reveal">Why Aragon Accounting Corp.</p>
+  <h2 class="section-title reveal d1">Strategy, expertise, and service that stay with you.</h2>
+  <p class="section-sub reveal d2">We combine long-range financial vision with advanced tax planning, responsive support, and real business experience so every recommendation connects back to your goals.</p>
+
+  <div class="why-rule" aria-hidden="true"></div>
+
+  <div class="why-milestones">
+
+    <div class="why-ms reveal d1">
+      <div class="why-ms-num" aria-hidden="true">01</div>
+      <div class="why-ms-dot"></div>
+      <div class="why-ms-stem" aria-hidden="true"></div>
+      <h3 class="why-ms-title">Strategic vision</h3>
+      <p class="why-ms-body">We look beyond this year's return to understand your mission, your company, and the financial milestones you want to reach.</p>
+    </div>
+
+    <div class="why-ms reveal d2">
+      <div class="why-ms-num" aria-hidden="true">02</div>
+      <div class="why-ms-dot"></div>
+      <div class="why-ms-stem" aria-hidden="true"></div>
+      <h3 class="why-ms-title">Tax expertise</h3>
+      <p class="why-ms-body">Our planning is shaped by ongoing education, advanced training, and collaboration with leading tax attorneys and planners.</p>
+    </div>
+
+    <div class="why-ms reveal d3">
+      <div class="why-ms-num" aria-hidden="true">03</div>
+      <div class="why-ms-dot"></div>
+      <div class="why-ms-stem" aria-hidden="true"></div>
+      <h3 class="why-ms-title">Client focus</h3>
+      <p class="why-ms-body">We stay focused on clear communication, practical results, and the kind of follow-through that keeps clients coming back.</p>
+    </div>
+
+    <div class="why-ms reveal d4">
+      <div class="why-ms-num" aria-hidden="true">04</div>
+      <div class="why-ms-dot"></div>
+      <div class="why-ms-stem" aria-hidden="true"></div>
+      <h3 class="why-ms-title">Industry knowledge</h3>
+      <p class="why-ms-body">With decades of public accounting and C-level business experience, we help owners make tax decisions with confidence.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section">
+  <p class="section-label reveal">What clients say</p>
+  <h2 class="section-title reveal d1">Straight from the people we work with.</h2>
+
+  <div class="tsm-layout">
+
+    <!-- Row 1: Featured left + two stacked right -->
+    <div class="tsm-row1">
+
+      <!-- Featured: Dallin C — specific dollar savings -->
+      <article class="tsm-card tsm-featured reveal-scale d1">
+        <span class="tsm-mark" aria-hidden="true">"</span>
+        <p class="tsm-quote">"Eric is an absolute pleasure to work with and delivers on his promises. I recently hired him to prepare a tax plan and he saved me over $10,000! If you are also like me and have a million questions… don't worry, Eric is thoughtful and quick to assist you. I am so glad that I decided to work with Eric and I would highly recommend you reach out to him today!"</p>
+        <div class="tsm-rule"></div>
+        <div class="tsm-author">
+          <div class="tsm-avatar">DC</div>
+          <div>
+            <div class="tsm-name">Dallin C.</div>
+            <div class="tsm-role">Marketing &amp; Media Agency Owner</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stacked pair -->
+      <div class="tsm-stack">
+        <article class="tsm-card reveal-scale d2">
+          <span class="tsm-mark" aria-hidden="true">"</span>
+          <p class="tsm-quote">"Eric is friendly and knowledgeable. After months of visiting different CPAs, I came across Aragon Accounting Corp through a friend and it was the best decision of my business career! Not only did Eric answer all of my questions, but he also provided me with savings I didn't know I qualified for. I highly recommend this company for your tax needs."</p>
+          <div class="tsm-rule"></div>
+          <div class="tsm-author">
+            <div class="tsm-avatar">AN</div>
+            <div>
+              <div class="tsm-name">Anastasia N.</div>
+              <div class="tsm-role">Marketing &amp; Media Agency Owner</div>
+            </div>
+          </div>
+        </article>
+        <article class="tsm-card reveal-scale d3">
+          <span class="tsm-mark" aria-hidden="true">"</span>
+          <p class="tsm-quote">"Eric has given me expert guidance on tax planning and tax strategy. In fact, he has been invaluable in helping me transition the legal entity of my business. He talks straight and follows through. He returns emails, texts, and phone calls in a timely manner. His easy-going demeanor helps minimize the stress that can come with managing challenging deadlines. He's been a breath of fresh air and a big asset to my team!"</p>
+          <div class="tsm-rule"></div>
+          <div class="tsm-author">
+            <div class="tsm-avatar">JA</div>
+            <div>
+              <div class="tsm-name">Jon A.</div>
+              <div class="tsm-role">Marketing Agency Owner</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
+    <!-- Row 2: Pull-quote — Graham B (shortest, most impactful phrasing) -->
+    <blockquote class="tsm-pullquote reveal d2">
+      <span class="tsm-pull-open" aria-hidden="true">"</span>
+      <p class="tsm-quote">"Working with Eric was arguably the best decision we made in the last 5+ years, as we migrated from an EA who simply 'did our taxes' to an attentive, thorough, well-connected CPA with a steadfast commitment to helping us navigate and plan for growth and change."</p>
+      <div class="tsm-author">
+        <div class="tsm-avatar">GB</div>
+        <div>
+          <div class="tsm-name">Graham B.</div>
+          <div class="tsm-role">Media Agency Owner</div>
+        </div>
+      </div>
+    </blockquote>
+
+    <!-- Row 3: Three equal cards -->
+    <div class="tsm-row3">
+
+      <article class="tsm-card reveal-scale d1">
+        <span class="tsm-mark" aria-hidden="true">"</span>
+        <p class="tsm-quote">"Eric and his team have been instrumental in not only tax preparation, but tax planning and development of an overall strategy to help us operate more efficiently. He is straightforward, thorough, and patient. No question is too small for Eric. He helps break down otherwise complicated topics that can weigh on the conscience of any small business owner. Big time recommend!"</p>
+        <div class="tsm-rule"></div>
+        <div class="tsm-author">
+          <div class="tsm-avatar">RR</div>
+          <div>
+            <div class="tsm-name">Rebecca R.</div>
+            <div class="tsm-role">Advertising Agency Owner</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tsm-card reveal-scale d2">
+        <span class="tsm-mark" aria-hidden="true">"</span>
+        <p class="tsm-quote">"We are so happy to have Eric and Aragon on our team. With deep experience in the marketing consulting/agency space, Eric has saved us thousands of dollars by helping implement some simple tax-advantaged strategies — and we've been working together for only a year! Eric and his team are also incredibly responsive and a pleasure to work with, which makes for a great partnership."</p>
+        <div class="tsm-rule"></div>
+        <div class="tsm-author">
+          <div class="tsm-avatar">KK</div>
+          <div>
+            <div class="tsm-name">Kristin K.</div>
+            <div class="tsm-role">Business Owner</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tsm-card reveal-scale d3">
+        <span class="tsm-mark" aria-hidden="true">"</span>
+        <p class="tsm-quote">"About 4 years ago I was looking to change accountants. I knew Eric individually but didn't know what he did professionally — after finding out, I decided to work with him. As we worked together, he helped me set up my corporation and guided me through the many tax advantages available in my profession. He is extremely knowledgeable about small businesses and he will save you and your company a great deal. I appreciate most his availability and his ability to listen and talk through things. I value his integrity and he is always looking out for his clients. I highly recommend Eric."</p>
+        <div class="tsm-rule"></div>
+        <div class="tsm-author">
+          <div class="tsm-avatar">MG</div>
+          <div>
+            <div class="tsm-name">Michael G.</div>
+            <div class="tsm-role">Real Estate Investor &amp; Business Owner</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-section">
+  <h2 class="reveal">Ready to stop worrying about taxes and start planning smarter?</h2>
+  <a class="btn-dark reveal d2" href="mailto:contact@aragoncpas.com?subject=Let's%20talk%20about%20tax%20strategy">Let's talk →</a>
+</div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-grid">
+
+    <div class="contact-strip-item">
+      <div class="contact-strip-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <p class="contact-strip-title">Address</p>
+      <p class="contact-strip-text">1100 Olympic Dr, Suite 104<br>Corona, CA 92881</p>
+    </div>
+
+    <div class="contact-strip-item">
+      <div class="contact-strip-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
+      </div>
+      <p class="contact-strip-title">Business Hours</p>
+      <p class="contact-strip-text">Monday – Friday<br>8 am – 5 pm</p>
+    </div>
+
+    <div class="contact-strip-item">
+      <div class="contact-strip-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </div>
+      <p class="contact-strip-title">Phone</p>
+      <p class="contact-strip-text">Office <a href="tel:+19515822110">(951) 582-2110</a></p>
+    </div>
+
+    <div class="contact-strip-item">
+      <div class="contact-strip-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <p class="contact-strip-title">Email</p>
+      <p class="contact-strip-text"><a href="mailto:contact@aragoncpas.com">contact@aragoncpas.com</a></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-logo">Aragon Accounting Corp.</div>
+    <nav class="footer-nav">
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="insights.html">Insights</a>
+      <a href="mailto:contact@aragoncpas.com">Contact</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <div>© 2026 Aragon Accounting Corp.</div>
+  </div>
+  <div class="footer-contact" aria-label="Footer contact and social links">
+    <div class="footer-contact-group">
+      <a class="footer-contact-link" href="tel:+19515822110" aria-label="Call Aragon Accounting Corp. at 951-582-2110">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        951-582-2110
+      </a>
+      <span class="top-contact-divider footer-contact-divider" aria-hidden="true">|</span>
+      <a class="footer-contact-link" href="mailto:contact@aragoncpas.com" aria-label="Email Aragon Accounting Corp. at contact@aragoncpas.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        contact@aragoncpas.com
+      </a>
+    </div>
+    <div class="footer-social-links" aria-label="Social media">
+      <a class="social-icon" href="https://www.facebook.com/ustaxstrategy" target="_blank" rel="noopener" aria-label="Aragon Accounting Corp. on Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.04 3.69 9.22 8.5 9.98v-7.06H7.95v-2.92h2.55V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.91h2.77l-.44 2.92h-2.33v7.06c4.77-.78 8.36-4.94 8.36-9.98z"/>
+        </svg>
+      </a>
+      <a class="social-icon" href="https://www.linkedin.com/company/aragon-accounting-corp/posts/?feedView=all" target="_blank" rel="noopener" aria-label="Aragon Accounting Corp. on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.1 20.45H3.54V9H7.1v11.45zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm15.13 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"/>
+        </svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/ericaragoncpa/" target="_blank" rel="noopener" aria-label="Eric Aragon CPA on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-1.16a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Premium scroll-reveal (Intersection Observer) ──────────
+  var IO_OPTIONS = { threshold: 0.08, rootMargin: '0px 0px -48px 0px' };
+
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, IO_OPTIONS);
+
+  // Observe all three animation variants
+  document.querySelectorAll('.reveal, .reveal-scale, .reveal-fade').forEach(function(el) {
+    revealObserver.observe(el);
+  });
+
+  // Counter animation for stat-card numbers
+  function animateCounter(el, target, suffix, duration) {
+    var start = performance.now();
+    function update(now) {
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  var statObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var numEl = entry.target.querySelector('.num');
+      if (!numEl || numEl.dataset.counted) return;
+      numEl.dataset.counted = '1';
+      var raw = numEl.textContent.trim();
+      var digits = parseInt(raw, 10);
+      var suffix = raw.replace(String(digits), '');
+      animateCounter(numEl, digits, suffix, 1400);
+      statObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat-card').forEach(function(el) { statObserver.observe(el); });
+
+  // ── Premium floating nav ──────────────────────────────
+  var nav      = document.getElementById('site-nav');
+  var burger   = document.getElementById('nav-burger');
+  var drawer   = document.getElementById('nav-mobile');
+  var menuOpen = false;
+
+  // Scroll → scrolled class
+  function onScroll() {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // run once on load
+
+  // Hamburger toggle
+  function toggleMenu(open) {
+    menuOpen = (open === undefined) ? !menuOpen : open;
+    burger.classList.toggle('is-open', menuOpen);
+    drawer.classList.toggle('is-open', menuOpen);
+    burger.setAttribute('aria-expanded', String(menuOpen));
+    drawer.setAttribute('aria-hidden',   String(!menuOpen));
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', function() { toggleMenu(); });
+
+  // Close on drawer link click
+  drawer.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { toggleMenu(false); });
+  });
+
+  // Close on outside click / Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menuOpen) toggleMenu(false);
+  });
+  document.addEventListener('click', function(e) {
+    if (menuOpen && !nav.contains(e.target) && !drawer.contains(e.target)) {
+      toggleMenu(false);
+    }
+  });
+</script>
+</body>
+</html>

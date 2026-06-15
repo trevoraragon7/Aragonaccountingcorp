@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Aragon Accounting Corp.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --charcoal-deep: #2E2E2E;
+      --charcoal: #5C5C5C;
+      --blue-light: #7ECAE8;
+      --blue-mid: #4AAED4;
+      --blue-dark: #1a3d4d;
+      --off-white: #F5F6F7;
+      --white: #FFFFFF;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+      --gold:       #C9A84C;
+      --gold-light: #E8C96E;
+      --gold-pale:  #F4E4B4;
+      --gold-muted: rgba(201,168,76,0.28);
+    }
+
+    body { font-family: var(--sans); background: var(--white); color: var(--charcoal-deep); }
+
+    /* SITE NAV */
+    .site-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 200;
+      margin: 0 16px;
+      background: rgba(237, 238, 242, 0.68);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(201, 168, 76, 0.28);
+      border-radius: 16px;
+      padding: 0 36px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow:
+        inset 0 1px 0 rgba(201,168,76,0.22),
+        0 8px 32px rgba(46,46,46,0.10);
+      transition:
+        background   .35s cubic-bezier(.4,0,.2,1),
+        border-color .35s cubic-bezier(.4,0,.2,1),
+        box-shadow   .35s cubic-bezier(.4,0,.2,1),
+        top          .35s cubic-bezier(.4,0,.2,1);
+    }
+    .site-nav.nav--scrolled {
+      background: rgba(237, 238, 242, 0.92);
+      border-color: rgba(201, 168, 76, 0.40);
+      box-shadow:
+        inset 0 1px 0 rgba(201,168,76,0.28),
+        0 12px 40px rgba(46,46,46,0.14),
+        0 0 0 1px rgba(201,168,76,0.06);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none;
+    }
+    .nav-logo img { display: block; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      position: relative;
+      font-size: 13.5px; font-weight: 400; letter-spacing: 0.01em;
+      color: var(--charcoal); text-decoration: none;
+      padding: 7px 14px; border-radius: 8px;
+      transition: color .22s, background .22s;
+    }
+    .nav-links a:hover { color: var(--gold); background: rgba(201, 168, 76, 0.10); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: center;
+      transition: transform .25s cubic-bezier(.4,0,.2,1), opacity .25s; opacity: 0;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); opacity: 0.7; }
+    .nav-links a.nav--active { color: var(--gold); }
+    .nav-links a.nav--active::after { transform: scaleX(1); opacity: 0.55; }
+    .nav-cta {
+      position: relative; overflow: hidden;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.03em;
+      color: var(--blue-dark);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      border: none; padding: 9px 20px; border-radius: 8px;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
+      transition: box-shadow .25s, transform .22s;
+      box-shadow: 0 2px 12px rgba(201,168,76,0.30);
+    }
+    .nav-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 60%);
+      border-radius: inherit; pointer-events: none;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(201,168,76,0.46); }
+    .nav-cta:active { transform: translateY(0); }
+    .nav-divider { width: 1px; height: 20px; background: rgba(201,168,76,0.20); flex-shrink: 0; }
+    .nav-burger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.20); border-radius: 9px;
+      cursor: pointer; padding: 0 10px; flex-shrink: 0;
+      transition: background .22s, border-color .22s;
+    }
+    .nav-burger:hover { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.38); }
+    .nav-burger span {
+      display: block; height: 1.5px; background: var(--charcoal-deep);
+      border-radius: 2px;
+      transition: transform .28s cubic-bezier(.4,0,.2,1), opacity .22s, width .22s;
+      transform-origin: center;
+    }
+    .nav-burger span:nth-child(3) { width: 65%; }
+    .nav-burger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-burger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); width: 100%; }
+    .nav-mobile {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 199;
+      padding-top: 88px; padding-left: 24px; padding-right: 24px; padding-bottom: 28px;
+      background: rgba(232, 234, 238, 0.97);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(201,168,76,0.28);
+      display: flex; flex-direction: column; gap: 4px;
+      transform: translateY(-100%); opacity: 0; pointer-events: none;
+      transition: transform .36s cubic-bezier(.4,0,.2,1), opacity .28s cubic-bezier(.4,0,.2,1);
+    }
+    .nav-mobile.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .nav-mobile a {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 16px; font-weight: 400; color: var(--charcoal);
+      text-decoration: none; padding: 14px 4px;
+      border-bottom: 1px solid rgba(201,168,76,0.14);
+      transition: color .20s, padding-left .20s;
+    }
+    .nav-mobile a:last-of-type { border-bottom: none; }
+    .nav-mobile a:hover { color: var(--gold); padding-left: 8px; }
+    .nav-mobile a::after { content: '→'; font-size: 14px; opacity: 0.45; }
+    .nav-mobile-cta {
+      margin-top: 16px; display: block; text-align: center;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: var(--blue-dark) !important; font-weight: 500 !important;
+      font-size: 14px !important; padding: 14px 24px !important;
+      border-radius: 10px !important; border-bottom: none !important;
+    }
+    .nav-mobile-cta:hover { padding-left: 4px !important; }
+    .nav-mobile-cta::after { display: none !important; }
+    .nav-contact {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 400; letter-spacing: 0.01em;
+      color: rgba(40,32,24,0.68); text-decoration: none; flex-shrink: 0;
+      transition: color .22s;
+    }
+    .nav-contact svg { width: 13px; height: 13px; fill: currentColor; opacity: 0.70; flex-shrink: 0; }
+    .nav-contact:hover { color: #C9A55A; }
+    .nav-socials { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .nav-social-btn {
+      width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+      border-radius: 6px; color: rgba(40,32,24,0.50); text-decoration: none;
+      transition: color .22s, background .22s; flex-shrink: 0;
+    }
+    .nav-social-btn:hover { color: #C9A55A; background: rgba(201,165,90,0.10); }
+    .nav-social-btn svg { width: 14px; height: 14px; fill: currentColor; }
+    .nav-sep { width: 1px; height: 16px; background: rgba(40,32,24,0.12); flex-shrink: 0; }
+    .nav-mobile-socials {
+      display: flex; align-items: center; gap: 12px; padding: 16px 4px;
+      border-bottom: 1px solid rgba(201,168,76,0.14);
+    }
+    .nav-mobile-socials a {
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; color: rgba(40,32,24,0.60);
+      border: 1px solid rgba(201,168,76,0.14);
+      transition: color .22s, border-color .22s, background .22s; text-decoration: none;
+    }
+    .nav-mobile-socials a:hover { color: #C9A55A; border-color: rgba(201,165,90,0.35); background: rgba(201,165,90,0.08); }
+    .nav-mobile-socials svg { width: 16px; height: 16px; fill: currentColor; }
+    @media (max-width: 1080px) { .nav-contact-text { display: none; } }
+    @media (max-width: 860px) {
+      .nav-links, .nav-divider, .nav-contact, .nav-socials, .nav-sep { display: none; }
+      .nav-burger { display: flex; }
+      .site-nav { padding: 0 20px; margin: 0 10px; }
+    }
+    @media (max-width: 480px) { .site-nav { top: 8px; margin: 0 8px; } }
+
+    /* PAGE HEADER */
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      background: #0B1C27;
+      padding: 72px 48px 64px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .page-header-video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .page-header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(148deg, rgba(11,28,39,0.70) 0%, rgba(11,28,39,0.55) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .page-header-content {
+      position: relative;
+      z-index: 2;
+    }
+    .page-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      color: var(--blue-light); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .page-header h1 {
+      font-family: var(--serif); font-size: 44px; line-height: 1.15;
+      color: #FFFFFF; margin-bottom: 20px; max-width: 640px;
+    }
+    .page-header h1 em { font-style: italic; color: var(--blue-light); }
+    .page-header p {
+      font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.80); max-width: 560px;
+    }
+
+    /* SERVICE JUMP NAV */
+    .service-nav {
+      background: var(--white);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      padding: 0 48px;
+      display: flex; gap: 0;
+    }
+    .service-nav a {
+      font-size: 13px; font-weight: 500; color: var(--charcoal);
+      text-decoration: none; padding: 16px 24px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .service-nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* SERVICE SECTIONS */
+    .service-section {
+      padding: 56px 48px;
+      scroll-margin-top: 120px;
+    }
+    .service-section:nth-child(even) { background: var(--off-white); }
+
+    .service-layout {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .service-content { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .service-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .service-section h2 {
+      font-family: var(--serif); font-size: 32px; color: var(--charcoal-deep);
+      line-height: 1.2; margin-bottom: 20px;
+      padding-left: 16px;
+      border-left: 3px solid var(--gold);
+    }
+    .service-section .lead {
+      font-size: 18px; line-height: 1.75; color: var(--charcoal); margin-bottom: 20px;
+    }
+    .service-section .body-text {
+      font-size: 16px; line-height: 1.75; color: var(--charcoal); margin-bottom: 20px;
+    }
+    .service-actions {
+      display: flex; align-items: center; gap: 20px; margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .service-content { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* INCLUDES LIST */
+    .includes-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .includes-list {
+      list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px;
+      margin-bottom: 32px;
+    }
+    .includes-list li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 15px; color: var(--charcoal); line-height: 1.5;
+    }
+    .includes-list li::before {
+      content: "";
+      width: 18px; height: 18px; flex-shrink: 0;
+      background: #FDF4E3; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3.5 3.5L13 4.5' stroke='%23C9A84C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 14px;
+      margin-top: 1px;
+    }
+
+    /* WHO IT'S FOR */
+    .for-card {
+      background: var(--white);
+      border: 1px solid rgba(201,168,76,0.28);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .service-section:nth-child(even) .for-card {
+      background: var(--white);
+    }
+    .for-card-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+    }
+    .for-card p {
+      font-size: 15px; color: var(--charcoal); line-height: 1.65;
+    }
+
+    /* VISUAL PANEL */
+    .service-visual {
+      position: sticky;
+      top: 140px;
+    }
+    .visual-box {
+      background: linear-gradient(145deg, #0d2535 0%, #1e4a5f 100%);
+      border-radius: 16px;
+      padding: 40px 36px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .visual-box .big-stat {
+      font-family: var(--serif); font-size: 64px; color: var(--blue-light);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .visual-box .stat-desc {
+      font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 32px;
+    }
+    .visual-box .quote-text {
+      font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.7;
+      font-style: italic; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
+      margin-top: 8px;
+    }
+    .visual-box .quote-attr {
+      font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 12px;
+    }
+    .highlight-list {
+      list-style: none; display: flex; flex-direction: column; gap: 12px;
+      margin-top: 24px;
+    }
+    .highlight-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.5;
+    }
+    .highlight-list li span.icon {
+      font-size: 16px; flex-shrink: 0;
+    }
+
+    /* CTA BUTTON */
+    .btn-primary {
+      background: var(--charcoal-deep); color: var(--white);
+      font-size: 14px; font-weight: 500; padding: 12px 24px;
+      border-radius: 6px; text-decoration: none; transition: background .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--charcoal); }
+    .btn-ghost {
+      color: var(--blue-mid); font-size: 14px; font-weight: 500;
+      text-decoration: none; margin-left: 20px;
+    }
+    .btn-ghost:hover { color: var(--blue-dark); }
+
+    /* CTA BAND */
+    .cta-section {
+      background: #ffffff; padding: 28px 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+    }
+    .cta-section h2 { font-family: var(--serif); font-size: 20px; color: var(--blue-dark); max-width: 700px; line-height: 1.3; white-space: nowrap; }
+    .btn-dark {
+      background: var(--charcoal-deep); color: var(--white);
+      font-size: 14px; font-weight: 500; padding: 14px 28px;
+      border-radius: 6px; white-space: nowrap;
+      text-decoration: none; display: inline-block;
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: #444; }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal-deep); color: #888;
+      padding: 40px 48px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+    .footer-logo { color: var(--white); font-weight: 500; font-size: 15px; }
+    .footer-nav { display: flex; gap: 24px; }
+    .footer-nav a { color: #888; text-decoration: none; font-size: 13px; }
+    .footer-nav a:hover { color: var(--white); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-header { padding: 48px 24px; }
+      .page-header h1 { font-size: 32px; }
+      .service-nav { padding: 0 24px; overflow-x: auto; }
+      .service-section { padding: 40px 24px; }
+      .cta-section { flex-direction: column; text-align: center; padding: 24px 20px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+      .footer-nav { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav" id="site-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="AACUpdatedwebsite.html" aria-label="Aragon Accounting Corp. – home">
+    <img src="Aragon Logo_vertical_shadow_color_rgb.png" alt="Aragon Accounting Corp." height="48" style="display:block;">
+  </a>
+  <div class="nav-links" role="menubar">
+    <a href="AACUpdatedwebsite.html" role="menuitem">Home</a>
+    <a href="services.html" role="menuitem" class="nav--active">Services</a>
+    <a href="about.html" role="menuitem">About</a>
+    <a href="insights.html" role="menuitem">Insights</a>
+    <a href="https://clientlogin-intu2.karbonhq.com/2cBkx9PXDypm/Identity/Account/Login?token=" target="_blank" rel="noopener" role="menuitem">Client portal</a>
+  </div>
+  <div class="nav-sep" aria-hidden="true"></div>
+  <a class="nav-contact" href="tel:+19515822110" aria-label="Call 951-582-2110">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    <span class="nav-contact-text">951-582-2110</span>
+  </a>
+  <div class="nav-sep" aria-hidden="true"></div>
+  <div class="nav-socials" aria-label="Social media">
+    <a class="nav-social-btn" href="https://www.facebook.com/ustaxstrategy" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.04 3.69 9.22 8.5 9.98v-7.06H7.95v-2.92h2.55V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.91h2.77l-.44 2.92h-2.33v7.06c4.77-.78 8.36-4.94 8.36-9.98z"/></svg>
+    </a>
+    <a class="nav-social-btn" href="https://www.linkedin.com/company/aragon-accounting-corp/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.1 20.45H3.54V9H7.1v11.45zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm15.13 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"/></svg>
+    </a>
+    <a class="nav-social-btn" href="https://www.instagram.com/ericaragoncpa/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-1.16a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z"/></svg>
+    </a>
+  </div>
+  <div class="nav-divider" aria-hidden="true"></div>
+  <a class="nav-cta" href="mailto:contact@aragoncpas.com">Get in touch</a>
+  <button class="nav-burger" id="nav-burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- MOBILE DRAWER -->
+<div class="nav-mobile" id="nav-mobile" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="AACUpdatedwebsite.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="insights.html">Insights</a>
+  <a href="https://clientlogin-intu2.karbonhq.com/2cBkx9PXDypm/Identity/Account/Login?token=" target="_blank" rel="noopener">Client portal</a>
+  <a href="tel:+19515822110">951-582-2110</a>
+  <a href="mailto:contact@aragoncpas.com">contact@aragoncpas.com</a>
+  <div class="nav-mobile-socials" aria-label="Social media">
+    <a href="https://www.facebook.com/ustaxstrategy" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.48 17.52 2 11.94 2S2 6.48 2 12.06c0 5.04 3.69 9.22 8.5 9.98v-7.06H7.95v-2.92h2.55V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.91h2.77l-.44 2.92h-2.33v7.06c4.77-.78 8.36-4.94 8.36-9.98z"/></svg></a>
+    <a href="https://www.linkedin.com/company/aragon-accounting-corp/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.1 20.45H3.54V9H7.1v11.45zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm15.13 13.02h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28z"/></svg></a>
+    <a href="https://www.instagram.com/ericaragoncpa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.2-1.16a1.16 1.16 0 1 1-2.32 0 1.16 1.16 0 0 1 2.32 0z"/></svg></a>
+  </div>
+  <a class="nav-mobile-cta" href="mailto:contact@aragoncpas.com">Get in touch →</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <video class="page-header-video" autoplay muted loop playsinline>
+    <source src="Cinematic_slow-motion_video_Cl_Kling_30__90332.mp4" type="video/mp4">
+  </video>
+  <div class="page-header-overlay" aria-hidden="true"></div>
+  <div class="page-header-content">
+    <p class="page-eyebrow">Aragon Accounting Corp.</p>
+    <h1>Services built around <em>your bottom line.</em></h1>
+    <p>We don't just file returns — we build strategies. Whether you need to reduce your tax burden, get cleaner books, or a financial partner who thinks like a CFO, we have you covered.</p>
+  </div>
+</div>
+
+<!-- SERVICE JUMP NAV -->
+<div class="service-nav">
+  <a href="#tax-reduction">Tax Planning Strategies</a>
+  <a href="#cfo-services">Outsourced CFO Services</a>
+  <a href="#bookkeeping">Accounting & Bookkeeping</a>
+</div>
+
+<!-- ===== SERVICE 1: TAX REDUCTION ===== -->
+<section class="service-section" id="tax-reduction">
+  <div class="service-layout">
+    <div class="service-content">
+      <p class="service-eyebrow">Service 01</p>
+      <h2>Tax Planning Strategies</h2>
+      <p class="lead">Most business owners are overpaying on taxes — not because they're doing anything wrong, but because no one has taken the time to look at the full picture. We do.</p>
+      <p class="body-text">We go far beyond year-end filing. Our tax reduction process starts with a comprehensive review of your entity structure, compensation strategy, retirement planning, and timing of income and expenses. We look for every legal opportunity to lower what you owe — and we put a plan in place so those savings happen proactively, not in hindsight.</p>
+      <p class="body-text">This is the service that clients most often say changed how they think about their business. When taxes stop being a surprise and start being a managed line item, it changes everything.</p>
+
+      <p class="includes-label">What's included</p>
+      <ul class="includes-list">
+        <li>Annual tax planning session — before year-end, while there's still time to act</li>
+        <li>Entity structure review (sole prop, S-Corp, LLC, C-Corp optimization)</li>
+        <li>Deduction audit — finding what you're leaving on the table</li>
+        <li>Retirement plan strategy (SEP-IRA, Solo 401k, defined benefit plans)</li>
+        <li>Timing strategies for income, expenses, and capital gains</li>
+        <li>Quarterly estimated tax projections so there are no surprises</li>
+        <li>Coordination with your other advisors (attorney, financial planner)</li>
+        <li>Federal and state tax preparation and filing</li>
+      </ul>
+
+      <div class="for-card">
+        <p class="for-card-label">Who this is for</p>
+        <p>Business owners who feel like they're paying too much and want a CPA who will actually dig in and find savings — not just file what they hand over. Especially valuable for S-Corp owners, self-employed professionals, and anyone with a growing income.</p>
+      </div>
+
+      <a class="btn-primary" href="#">Schedule a free consultation</a>
+      <a class="btn-ghost" href="AACUpdatedwebsite.html">← Back to home</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 2: CFO SERVICES ===== -->
+<section class="service-section" id="cfo-services">
+  <div class="service-layout">
+    <div class="service-content">
+      <p class="service-eyebrow">Service 02</p>
+      <h2>Outsourced CFO Services</h2>
+      <p class="lead">You don't need a full-time CFO to get CFO-level thinking. We step into that role — giving you strategic financial leadership without the six-figure salary.</p>
+      <p class="body-text">Growing businesses reach a point where the numbers get more complex: multiple revenue streams, hiring decisions, cash flow pressure, potential investors or buyers. That's when having someone who understands both the numbers and the strategy makes a real difference.</p>
+      <p class="body-text">As your outsourced CFO, we attend key meetings, build forecasts, help you understand your financial levers, and make sure every major decision is backed by solid numbers. We act as a thought partner — someone who's seen these situations before and can help you navigate them confidently.</p>
+
+      <p class="includes-label">What's included</p>
+      <ul class="includes-list">
+        <li>Monthly financial review — P&L, cash flow, balance sheet analysis</li>
+        <li>Cash flow forecasting and runway planning</li>
+        <li>KPI dashboards tailored to your business model</li>
+        <li>Budget vs. actuals reporting with commentary</li>
+        <li>Pricing and margin analysis</li>
+        <li>Growth scenario modeling (hiring, expansion, new products)</li>
+        <li>Preparation for investor conversations, bank financing, or a business sale</li>
+        <li>Attendance at leadership or board meetings as needed</li>
+      </ul>
+
+      <div class="for-card">
+        <p class="for-card-label">Who this is for</p>
+        <p>Business owners who have outgrown a basic bookkeeper but aren't ready to hire a full-time finance leader. Ideal for companies with $1M–$20M in revenue who want to make smarter decisions, manage cash flow better, and build toward a defined financial goal.</p>
+      </div>
+
+      <a class="btn-primary" href="#">Schedule a free consultation</a>
+      <a class="btn-ghost" href="AACUpdatedwebsite.html">← Back to home</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE 3: BOOKKEEPING ===== -->
+<section class="service-section" id="bookkeeping">
+  <div class="service-layout">
+    <div class="service-content">
+      <p class="service-eyebrow">Service 03</p>
+      <h2>Accounting & Bookkeeping</h2>
+      <p class="lead">Clean books aren't just a compliance requirement — they're the foundation of every smart business decision. We keep yours accurate, current, and useful.</p>
+      <p class="body-text">Bad bookkeeping costs more than people realize. Messy records lead to missed deductions, late filing penalties, and decisions made on bad data. We take it off your plate entirely — categorizing transactions, reconciling accounts, and producing financial statements you can actually use.</p>
+      <p class="body-text">Our bookkeeping service is designed to work hand-in-hand with our tax planning. Because when the same team handling your books is also doing your tax strategy, nothing falls through the cracks — and tax season stops being a scramble.</p>
+
+      <p class="includes-label">What's included</p>
+      <ul class="includes-list">
+        <li>Monthly transaction coding and categorization</li>
+        <li>Bank and credit card reconciliation</li>
+        <li>Accounts receivable and payable tracking</li>
+        <li>Monthly financial statements (P&L, balance sheet, cash flow)</li>
+        <li>QuickBooks Online or Xero setup and management</li>
+        <li>Payroll coordination</li>
+        <li>1099 preparation and contractor tracking</li>
+        <li>Year-end close and tax-ready package</li>
+      </ul>
+
+      <div class="for-card">
+        <p class="for-card-label">Who this is for</p>
+        <p>Business owners who want to stop managing spreadsheets, catch up on months of backlogged books, or simply hand off the day-to-day accounting to someone they trust. Works for businesses of all sizes — from solo operators to teams with multiple employees.</p>
+      </div>
+
+      <a class="btn-primary" href="#">Schedule a free consultation</a>
+      <a class="btn-ghost" href="AACUpdatedwebsite.html">← Back to home</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-section">
+  <h2>Not sure which service is right for you?</h2>
+  <a class="btn-dark" href="#">Let's talk — it's free →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Aragon Accounting Corp.</div>
+  <nav class="footer-nav">
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="insights.html">Insights</a>
+    <a href="#">Contact</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+  <div>© 2026 Aragon Accounting Corp.</div>
+</footer>
+
+<script>
+  var nav    = document.getElementById('site-nav');
+  var burger = document.getElementById('nav-burger');
+  var drawer = document.getElementById('nav-mobile');
+  var menuOpen = false;
+  function onScroll() { nav.classList.toggle('nav--scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  function toggleMenu(open) {
+    menuOpen = (open === undefined) ? !menuOpen : open;
+    burger.classList.toggle('is-open', menuOpen);
+    drawer.classList.toggle('is-open', menuOpen);
+    burger.setAttribute('aria-expanded', String(menuOpen));
+    drawer.setAttribute('aria-hidden', String(!menuOpen));
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  }
+  burger.addEventListener('click', function() { toggleMenu(); });
+  drawer.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { toggleMenu(false); });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menuOpen) toggleMenu(false);
+  });
+  document.addEventListener('click', function(e) {
+    if (menuOpen && !nav.contains(e.target) && !drawer.contains(e.target)) toggleMenu(false);
+  });
+</script>
+</body>
+</html>
